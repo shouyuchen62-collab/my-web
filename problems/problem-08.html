@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例题 8：小球撞击铰接杆</title>
+  <link rel="stylesheet" href="problem-style.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="../theory-mechanics.html#practice">大学理论力学</a><a class="back" href="../theory-mechanics.html#practice">返回例题库</a></nav></header>
+  <main>
+    <section class="hero">
+      <span class="tag">冲击动力学 · 动量矩</span>
+      <h1>小球撞击可转动杆的冲击动力学</h1>
+      <p>质量 m 的小球以速度 v 撞击长度 L、质量 M、绕端点 O 转动的均质杆端部。碰撞恢复系数为 e。求碰后小球速度 u 与杆角速度 &omega;。</p>
+    </section>
+    <div class="grid">
+      <article class="card">
+        <h2>解析步骤</h2>
+        <p>碰撞时间很短，对 O 点取动量矩可消去铰支座冲量。</p>
+        <div class="formula">mvL = muL + I<sub>O</sub>&omega;，I<sub>O</sub> = ML²/3</div>
+        <p>恢复系数沿碰撞法线写为：</p>
+        <div class="formula">e = (L&omega; - u)/v</div>
+        <p>两式联立求 u 和 &omega;。</p>
+      </article>
+      <aside class="card result">
+        <h2>结果</h2>
+        <div class="formula">&omega; = 3m(1+e)v / [L(M+3m)]</div>
+        <div class="formula">u = [3m - eM]v / (M+3m)</div>
+        <h3>检查点</h3>
+        <ul>
+          <li>不能用线动量守恒，因为铰支座有外冲量。</li>
+          <li>可以对铰点 O 用动量矩守恒，因为铰支座冲量对 O 的矩为零。</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="next"><a href="problem-07.html">上一题</a><a href="problem-09.html">下一题</a></div>
+  </main>
+</body>
+</html>

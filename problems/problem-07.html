@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例题 7：圆柱沿斜面纯滚动</title>
+  <link rel="stylesheet" href="problem-style.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="../theory-mechanics.html#practice">大学理论力学</a><a class="back" href="../theory-mechanics.html#practice">返回例题库</a></nav></header>
+  <main>
+    <section class="hero">
+      <span class="tag">动力学 · 能量法</span>
+      <h1>圆柱沿粗糙斜面纯滚动</h1>
+      <p>均质圆柱质量 m、半径 R，从倾角 &theta; 的粗糙斜面上由静止释放。若发生纯滚动，求加速度、静摩擦力方向和下滑距离 s 后的速度。</p>
+    </section>
+    <div class="grid">
+      <article class="card">
+        <h2>解析步骤</h2>
+        <p>动力学方程为：</p>
+        <div class="formula">mg sin&theta; - f = ma</div>
+        <div class="formula">fR = I<sub>C</sub>&alpha;，a = R&alpha;，I<sub>C</sub> = mR²/2</div>
+        <p>由转动方程可得 f = ma/2，代回平动方程。</p>
+      </article>
+      <aside class="card result">
+        <h2>结果</h2>
+        <div class="formula">a = (2/3)g sin&theta;</div>
+        <div class="formula">f = (1/3)mg sin&theta;</div>
+        <p>摩擦力方向沿斜面向上，它提供圆柱转动所需力矩。</p>
+        <div class="formula">mgs sin&theta; = mv²/2 + I<sub>C</sub>(v/R)²/2</div>
+        <div class="formula">v = &radic;[(4/3)gs sin&theta;]</div>
+      </aside>
+    </div>
+    <div class="next"><a href="problem-06.html">上一题</a><a href="problem-08.html">下一题</a></div>
+  </main>
+</body>
+</html>

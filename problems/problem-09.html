@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例题 9：双滑块机构虚位移</title>
+  <link rel="stylesheet" href="problem-style.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="../theory-mechanics.html#practice">大学理论力学</a><a class="back" href="../theory-mechanics.html#practice">返回例题库</a></nav></header>
+  <main>
+    <section class="hero">
+      <span class="tag">虚功 · 约束系统</span>
+      <h1>双滑块机构的虚位移求平衡力</h1>
+      <p>两滑块 A、B 分别在互相垂直的光滑导轨中运动，由长度 l 的刚杆连接。A 受水平驱动力 F，B 受竖向载荷 P。设杆与水平夹角为 &theta;，求平衡时 F 与 P 的关系。</p>
+    </section>
+    <div class="grid">
+      <article class="card">
+        <h2>解析步骤</h2>
+        <p>几何约束为：</p>
+        <div class="formula">x = l cos&theta;，y = l sin&theta;</div>
+        <p>取 &theta; 为广义坐标，虚位移为：</p>
+        <div class="formula">&delta;x = -l sin&theta;&delta;&theta;，&delta;y = l cos&theta;&delta;&theta;</div>
+        <p>光滑导轨约束力不做虚功，只保留 F 和 P。</p>
+        <div class="formula">F&delta;x - P&delta;y = 0</div>
+      </article>
+      <aside class="card result">
+        <h2>结果</h2>
+        <div class="formula">-Fl sin&theta;&delta;&theta; - Pl cos&theta;&delta;&theta; = 0</div>
+        <p>若 F 的正方向取为推动 A 向右，而 P 向下，则平衡所需 F 的大小为：</p>
+        <div class="formula">F = P cot&theta;</div>
+        <h3>检查点</h3>
+        <ul>
+          <li>符号取决于外力正方向，最终常取力的大小。</li>
+          <li>&theta; 越小，机构越接近水平，所需水平力越大。</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="next"><a href="problem-08.html">上一题</a><a href="../theory-mechanics.html#practice">返回例题库</a></div>
+  </main>
+</body>
+</html>

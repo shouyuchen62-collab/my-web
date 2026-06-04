@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>理论力学综合题库</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5c6674;
+      --line: #d8dee8;
+      --paper: #f6f8fb;
+      --panel: #fff;
+      --blue: #2457c5;
+      --teal: #0f766e;
+      --amber: #b7791f;
+      --red: #b91c1c;
+      --green: #2f855a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+      line-height: 1.72;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 248, 251, 0.94);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      width: min(1180px, calc(100% - 32px));
+      min-height: 62px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { font-weight: 900; }
+    .back {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #334155;
+      font-weight: 800;
+    }
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 68px;
+    }
+    .hero {
+      padding: 28px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(118deg, #17202a, #0f766e);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.12;
+    }
+    .hero p {
+      max-width: 880px;
+      margin: 0;
+      color: #dce8ef;
+    }
+    section { margin-top: 24px; scroll-margin-top: 84px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0; font-size: 28px; }
+    .section-head p { max-width: 620px; margin: 0; color: var(--muted); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .filters a {
+      padding: 8px 10px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(255,255,255,0.10);
+      font-weight: 800;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 8px 24px rgba(26, 39, 60, 0.06);
+    }
+    .exercise-card {
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .exercise-card:hover {
+      transform: translateY(-3px);
+      border-color: #9fb0c9;
+      box-shadow: 0 16px 34px rgba(26, 39, 60, 0.12);
+    }
+    .open-detail {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      margin-top: 12px;
+      padding: 7px 10px;
+      border: 1px solid #b6c3d4;
+      border-radius: 8px;
+      color: var(--blue);
+      background: #fff;
+      font-weight: 900;
+    }
+    .card h3 {
+      margin: 8px 0 8px;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .card p, .card li { color: var(--muted); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      margin-right: 6px;
+      padding: 0 9px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--teal);
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .tag.blue { background: var(--blue); }
+    .tag.amber { background: var(--amber); }
+    .tag.red { background: var(--red); }
+    .tag.green { background: var(--green); }
+    .formula {
+      margin: 10px 0;
+      padding: 12px 13px;
+      overflow-x: auto;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 8px 8px 0;
+      background: #eef4ff;
+      color: #10213d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      white-space: nowrap;
+    }
+    .answer {
+      margin-top: 10px;
+      padding: 12px 13px;
+      border-radius: 8px;
+      background: #f0f9f7;
+      color: #17443d;
+      font-weight: 800;
+    }
+    .check {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border: 1px solid #f3c86b;
+      border-radius: 8px;
+      background: #fff8e7;
+      color: #60410c;
+    }
+    .coverage {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .coverage .card { min-height: 132px; }
+    @media (max-width: 860px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+      .grid, .coverage { grid-template-columns: 1fr; }
+      .hero, .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="theory-mechanics.html#practice">大学理论力学</a>
+      <a class="back" href="theory-mechanics.html#practice">返回主页面</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>综合题库与答案</h1>
+      <p>这里把例题整理成文字题目、公式答案和详情解析。题目按章节归类，同时补充了缺口章节的练习。</p>
+      <div class="filters">
+        <a href="#extracted">精选例题</a>
+        <a href="#extra">补充例题</a>
+        <a href="#coverage">章节覆盖</a>
+      </div>
+    </section>
+
+    <section id="extracted">
+      <div class="section-head">
+        <h2>精选例题</h2>
+        <p>题目按理论力学常用符号重新整理，答案和公式统一排版，便于复习与检索。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag blue">第 2 章</span><span class="tag">空间力系</span>
+          <h3>1. 力对 z 轴之矩</h3>
+          <p>已知空间几何尺寸 &beta;=30&deg;，a=1cm，b=2.5cm，c=2cm，F=1N。求图中力 F 对 z 轴之矩。</p>
+          <div class="answer">答案：M<sub>z</sub>(F) = 3&radic;3/1000 N·m。</div>
+          <div class="formula">M<sub>z</sub> = k &middot; (r &times; F)</div>
+        </article>
+
+        <article class="card">
+          <span class="tag blue">第 2 章</span><span class="tag">平面力系</span>
+          <h3>2. 平面力系合力与合力作用线</h3>
+          <p>平面力系中 F<sub>1</sub>=160N，F<sub>2</sub>=200N，M=400N·cm，结构尺寸如图。求合力大小、方向及作用线位置。</p>
+          <div class="answer">答案：合力 F<sub>R</sub>=120N，方向竖直向上；由等效力矩确定作用线距离 d = 190/3 cm。</div>
+          <div class="formula">F<sub>Rx</sub>=0，F<sub>Ry</sub>=120N，d = M<sub>O</sub>/F<sub>R</sub></div>
+        </article>
+
+        <article class="card">
+          <span class="tag blue">第 2 章</span><span class="tag">平面力系</span>
+          <h3>3. 三力与力偶的合成</h3>
+          <p>平面力系中 F<sub>1</sub>=10N，F<sub>2</sub>=40N，F<sub>3</sub>=40N，M=30N·m。求合力并画出等效力。</p>
+          <div class="answer">答案：F<sub>Rx</sub>=30N，F<sub>Ry</sub>=-40N，F<sub>R</sub>=50N，方向满足 tan&alpha;=-4/3；合力矩 M<sub>O</sub>=300N·m。</div>
+          <div class="formula">F<sub>R</sub>=&radic;(30²+40²)=50N</div>
+        </article>
+
+        <article class="card">
+          <span class="tag blue">第 3 章</span><span class="tag">约束反力</span>
+          <h3>4. 连续梁支座约束力</h3>
+          <p>连续梁受集中力 F=10kN、均布载荷 q=10kN/m、力偶 M=20kN·m，L=1m。求 A、B、D 支座反力。</p>
+          <div class="answer">答案：F<sub>B</sub>=20&radic;3/3 kN，F<sub>Ay</sub>=10&radic;3/3 kN，F<sub>D</sub>=5kN。</div>
+          <div class="check">提示：B 为斜杆/二力构件，反力沿杆方向；均布载荷先等效为 qL。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag blue">第 3 章</span><span class="tag">刚架</span>
+          <h3>5. 矩形板与固定端、铰链反力</h3>
+          <p>矩形板 ABCD 支承如图，自重不计。E 为固定端约束，D、A 为光滑铰链，已知 q=20kN/m，M=50kN·m，F=10kN。求 A、E 处约束力。</p>
+          <div class="answer">答案：F<sub>Ay</sub>=52.5kN，F<sub>Ey</sub>=37.5kN，F<sub>Ex</sub>=0，F<sub>Ax</sub>=F<sub>AD</sub>=0。</div>
+          <div class="check">由 D 点取矩先得 F<sub>Ay</sub>，再由 A 点取矩得 F<sub>Ey</sub>。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag blue">第 3 章</span><span class="tag">刚架</span>
+          <h3>6. 结构 C 点铰接的支座反力</h3>
+          <p>结构如图，C 处为铰链，自重不计。已知 F=100kN，q=20kN/m，M=50kN·m，求 A、B 两支座约束力。</p>
+          <div class="answer">答案：F<sub>Ay</sub>=50kN，F<sub>By</sub>=90kN，F<sub>Ax</sub>=30kN，F<sub>Bx</sub>=30kN。</div>
+          <div class="formula">&Sigma;F=0，&Sigma;M<sub>C</sub>=0</div>
+        </article>
+
+        <article class="card">
+          <span class="tag blue">第 3 章</span><span class="tag">绳滑轮约束</span>
+          <h3>7. 直杆-曲杆-滑轮系统支座力</h3>
+          <p>支架由直杆 AD、直角曲杆 BE 和定滑轮 D 组成。已知 AC=CD=AB=1m，R=0.3m，P=100N，A、B、C 处铰接，求支座 A、B 的约束力。</p>
+          <div class="answer">答案：A 点反力 N<sub>1x</sub>=-230N，N<sub>1y</sub>=-100N；B 点反力 N<sub>2x</sub>=230N，N<sub>2y</sub>=283N。绳张力按滑轮约束取 T=P=100N。</div>
+          <div class="formula">ΣF<sub>x</sub>=0，ΣF<sub>y</sub>=0，ΣM=0；滑轮合力由两段绳张力合成。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag blue">第 3 章</span><span class="tag">空间/摩擦</span>
+          <h3>8. 摩擦杆与半圆槽平衡</h3>
+          <p>杆 CB 重 P，靠在半圆形悬臂梁中。已知 P=2kN、a=0.4m，C、B 处静滑动摩擦系数 f<sub>s</sub>=0.25。求使系统处于平衡静止状态时，铅垂力 F 的最小值及相应的 A、B、C 处约束力。</p>
+          <div class="answer">摩擦临界条件为 F<sub>s</sub>&le;f<sub>s</sub>F<sub>N</sub>；按图中几何和临界平衡关系，可见判据 100 &le; 0.6(F-90)，对应 F<sub>min</sub>=800/3N。</div>
+          <div class="formula">临界平衡：F<sub>s</sub>=f<sub>s</sub>F<sub>N</sub></div>
+        </article>
+
+        <article class="card">
+          <span class="tag amber">第 5 章</span><span class="tag">四连杆</span>
+          <h3>9. 四连杆机构角速度</h3>
+          <p>四连杆机构中曲柄 OA 以角速度 &omega;<sub>0</sub> 转动，OA=O<sub>1</sub>B=r，瞬时 AB &perp; O<sub>1</sub>B。求 O<sub>1</sub>B 杆角速度。</p>
+          <div class="answer">答案：&omega;<sub>B</sub> = (&radic;2/2)&omega;<sub>0</sub>。</div>
+          <div class="formula">v<sub>A</sub>=&omega;<sub>0</sub>r，v<sub>A</sub>cos45&deg;=v<sub>B</sub></div>
+        </article>
+
+        <article class="card">
+          <span class="tag amber">第 5 章</span><span class="tag">刚体速度</span>
+          <h3>10. 直角三角形板速度分析</h3>
+          <p>ABC 为直角三角形板，OA 水平，BD 铅垂，AC=10cm，BC=45cm，BD=40cm，OA 杆角速度 &omega;=6rad/s。求 C 点速度和 BD 杆角速度。</p>
+          <div class="answer">答案：v<sub>A</sub>=v<sub>C</sub>=0.6m/s，v<sub>B</sub>=1.8m/s，&omega;<sub>BD</sub>=v<sub>B</sub>/0.4=4.5rad/s。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag amber">第 5 章</span><span class="tag">平面机构</span>
+          <h3>11. 多杆机构角速度</h3>
+          <p>已知 OA=20cm，&omega;=3rad/s，AB=20&radic;3cm，BC=BD=30cm，DE=40cm；在 &phi;=&theta;=30&deg;，DE&parallel;AB 且 BD、OA 铅垂时，求各杆角速度。</p>
+          <div class="answer">答案：v<sub>A</sub>=60&radic;3 cm/s，&omega;<sub>AB</sub>=2&radic;3 rad/s，&omega;<sub>BC</sub>=2&radic;3 rad/s，&omega;<sub>BD</sub>=2&radic;3 rad/s，&omega;<sub>DE</sub>约为 &radic;3/2 rad/s。</div>
+          <div class="formula">v = &omega;r，v<sub>B</sub>=v<sub>A</sub>+&omega;<sub>AB</sub>&times;r<sub>BA</sub></div>
+        </article>
+
+        <article class="card">
+          <span class="tag amber">第 5 章</span><span class="tag">速度合成</span>
+          <h3>12. 杆 OA 与滑块 B 的速度、加速度</h3>
+          <p>竖直杆 OA 和 AB 在 A 处铰接，OA=30cm，AB=40cm，B 端沿水平面运动，v<sub>B</sub>=10cm/s。在图示位置 OA 铅垂，&phi;=30&deg;。求 AB 杆角速度和加速度。</p>
+          <div class="answer">答案：v<sub>B</sub>=0.1m/s，&omega;<sub>AB</sub>=1/(20&radic;3) rad/s，&alpha;<sub>AB</sub>=&radic;3/18 rad/s²。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag amber">第 5 章</span><span class="tag">圆轮-连杆</span>
+          <h3>13. 圆轮、连杆与水平杆的角速度</h3>
+          <p>AB、CD 两杆分别绕 A 轴和 C 轴转动，圆轮半径 R，AB=L，图示位置 CD 水平、CE=L，AB 与水平夹角为 &phi;。求 CD 杆角速度。</p>
+          <div class="answer">答案：v<sub>B</sub>=&omega;L，v<sub>E</sub>=v<sub>B</sub>cos&phi;，&omega;<sub>CD</sub>=v<sub>E</sub>/CE = &omega;cos&phi;。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag amber">第 5 章</span><span class="tag">曲柄滑块</span>
+          <h3>14. 圆环曲柄机构角速度与角加速度</h3>
+          <p>半径为 R 的圆环绕固定点 D 轴转动，曲杆 ABC 在 A 端与套筒铰接，OA 水平时圆环以匀速度 v 运动。求图示位置 OD 铅垂、OA 水平时圆环角速度和角加速度。</p>
+          <div class="answer">答案：&omega; = v/R，a<sub>C</sub>=2v²/R，&alpha; = 4v³/R²。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag red">第 6 章</span><span class="tag">滑轮动力学</span>
+          <h3>15. 均质滑轮与两重物</h3>
+          <p>均质滑轮重 W，绳质量不计且不可伸长，重物 A、B 重分别为 P<sub>1</sub>、P<sub>2</sub>，A 向下加速度为 a<sub>A</sub>。求轴承 O 处反力。</p>
+          <div class="answer">答案关系：T<sub>1</sub>=P<sub>1</sub>(1-a<sub>A</sub>/g)，T<sub>2</sub>=P<sub>2</sub>(1+r<sub>2</sub>a<sub>A</sub>/(r<sub>1</sub>g))；F<sub>O</sub>=T<sub>1</sub>+T<sub>2</sub>+W。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag red">第 6 章</span><span class="tag">刚体动力学</span>
+          <h3>16. 三棱柱体与斜杆加速度</h3>
+          <p>三棱柱体 D 在水平面上，斜面倾角 &alpha;，杆 AB 质量 m<sub>2</sub>，D 质量 m<sub>1</sub>，系统初始静止且无摩擦。求三棱柱体和杆 AB 的加速度。</p>
+          <div class="answer">答案：a<sub>D</sub> = m<sub>2</sub>g sin&alpha; cos&alpha; /(m<sub>1</sub> + m<sub>2</sub>sin²&alpha;)；a<sub>AB</sub> = m<sub>1</sub>g sin&alpha; /(m<sub>1</sub> + m<sub>2</sub>sin²&alpha;)。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag amber">第 5 章</span><span class="tag">纯滚动机构</span>
+          <h3>25. 圆轮纯滚动与杆 AB 角速度</h3>
+          <p>平面机构如图，半径为 r 的圆轮作纯滚动，OA=r=20cm，AB=2r。图示位置 &phi;=30&deg;，OA 的角速度 &omega;=3rad/s。求杆 AB 和圆轮的角速度。</p>
+          <div class="answer">答案：v<sub>A</sub>=0.2&times;3=0.6m/s，v<sub>B</sub>=&radic;3&omega;<sub>AB</sub>r，&omega;<sub>AB</sub>=(3-&radic;3)/2 rad/s；圆轮角速度 &omega;<sub>轮</sub>=3(&radic;3-1)/2 rad/s。</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="extra">
+      <div class="section-head">
+        <h2>补充例题</h2>
+        <p>为补足章节覆盖，我加了虚功、碰撞、动量矩、能量法和运动微分方程题。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag green">第 8 章</span><span class="tag">虚功</span>
+          <h3>17. 剪式千斤顶虚功</h3>
+          <p>剪式机构两杆长 l，夹角为 2&theta;，顶部承受载荷 P，水平丝杆施加拉力 F。忽略摩擦，求平衡所需 F。</p>
+          <div class="answer">答案：F = P tan&theta; / 2。</div>
+          <div class="formula">Fδx - Pδy = 0</div>
+        </article>
+
+        <article class="card">
+          <span class="tag green">第 8 章</span><span class="tag">达朗贝尔</span>
+          <h3>18. 电梯中摆球等效平衡</h3>
+          <p>电梯以加速度 a 向上运动，摆球质量 m，用达朗贝尔原理求绳张力和等效重力。</p>
+          <div class="answer">答案：T = m(g+a)，等效重力加速度 g<sub>e</sub>=g+a。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag red">第 7 章</span><span class="tag">碰撞</span>
+          <h3>19. 两小球一维碰撞</h3>
+          <p>m<sub>1</sub> 以速度 v 撞向静止的 m<sub>2</sub>，恢复系数 e。求碰后速度。</p>
+          <div class="answer">答案：v<sub>1</sub>' = (m<sub>1</sub>-em<sub>2</sub>)v/(m<sub>1</sub>+m<sub>2</sub>)，v<sub>2</sub>' = (1+e)m<sub>1</sub>v/(m<sub>1</sub>+m<sub>2</sub>)。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag red">第 7 章</span><span class="tag">动量矩</span>
+          <h3>20. 圆盘受切向冲量</h3>
+          <p>半径 R、转动惯量 I 的圆盘静止，边缘受切向冲量 J。求冲后角速度。</p>
+          <div class="answer">答案：&omega; = JR/I。</div>
+          <div class="formula">J R = I&omega;</div>
+        </article>
+
+        <article class="card">
+          <span class="tag blue">第 3 章</span><span class="tag">摩擦</span>
+          <h3>21. 粗糙圆柱夹持自锁</h3>
+          <p>圆柱被两粗糙平面夹持，接触处摩擦系数均为 &mu;。判断竖向载荷 P 下能否自锁。</p>
+          <div class="answer">答案：若所有接触处全反力均落在摩擦锥内，即 |F|&le;&mu;N，则可自锁；临界时 F=&mu;N。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag amber">第 4 章</span><span class="tag">极坐标</span>
+          <h3>22. 质点极坐标运动</h3>
+          <p>质点满足 r=bt，&theta;=kt²。求速度和加速度分量。</p>
+          <div class="answer">答案：v<sub>r</sub>=b，v<sub>&theta;</sub>=2bk t²；a<sub>r</sub>=-4bk²t³，a<sub>&theta;</sub>=6bkt。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag red">第 6 章</span><span class="tag">运动微分方程</span>
+          <h3>23. 阻尼直线运动</h3>
+          <p>质点质量 m，受阻力 F=-cv，初速度 v<sub>0</sub>。求 v(t)。</p>
+          <div class="answer">答案：v(t)=v<sub>0</sub>e<sup>-ct/m</sup>。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag red">第 7 章</span><span class="tag">能量法</span>
+          <h3>24. 弹簧-滑块-圆盘系统</h3>
+          <p>滑块带动半径 R、转动惯量 I 的圆盘无滑动转动，弹簧刚度 k，位移 x。求等效质量和频率。</p>
+          <div class="answer">答案：m<sub>eq</sub>=m+I/R²，&omega;<sub>n</sub>=&radic;[k/(m+I/R²)]。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag red">第 7 章</span><span class="tag">非弹性碰撞</span>
+          <h3>26. A、B 粘连与细杆摆起</h3>
+          <p>光滑水平面上 m<sub>A</sub>=3kg 以 v<sub>0</sub>=5m/s 撞 m<sub>B</sub>=2kg，B 上铰接 m<sub>C</sub>=1kg、l=1m 的均质细杆，碰后 A、B 粘牢。求碰后共同速度、系统质心速度和细杆最大摆角。</p>
+          <div class="answer">答案：v<sub>1</sub>=3m/s，&omega;<sub>0</sub>=0；v<sub>C</sub>=2.5m/s；&theta;&approx;40&deg;。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag red">第 7 章</span><span class="tag">铅垂碰撞</span>
+          <h3>27. 小球落入圆盘中心</h3>
+          <p>均质圆盘 M=4kg 静止于光滑水平台，小球 m=1kg 从 h=1.25m 自由下落并粘在圆盘圆心处。求落地前速度、圆盘碰撞冲量和碰后质心速度。</p>
+          <div class="answer">答案：v=5m/s 向下；圆盘受冲量 I=4N·s 向下；碰后系统质心速度 v<sub>C</sub>=1m/s 向下。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag red">第 7 章</span><span class="tag">动量矩</span>
+          <h3>28. 小球击中铰支均质杆</h3>
+          <p>长 l=2m、质量 m<sub>1</sub>=2kg 的均质杆 AB，A 端光滑铰支；小球 m<sub>2</sub>=1kg 以 v<sub>0</sub>=8m/s 水平撞击杆中点并嵌在杆上。求碰后角速度、质心最大升高和 A 处冲量。</p>
+          <div class="answer">按题干校核：&omega;=24/11 rad/s；若碰后动能全转为重力势能，&Delta;h<sub>G,max</sub>&approx;0.30m；A 处水平冲量约 -16/11 N·s。</div>
+        </article>
+
+        <article class="card">
+          <span class="tag red">第 7 章</span><span class="tag">弹性碰撞</span>
+          <h3>29. 物块与带摆杆物体弹性碰撞</h3>
+          <p>光滑水平面上 m<sub>1</sub>=2kg 以 v<sub>0</sub>=9m/s 与静止 m<sub>2</sub>=4kg 弹性碰撞，m<sub>2</sub> 上铰接 m<sub>3</sub>=1kg、l=1m 的摆杆。求碰撞瞬时速度、质心速度和摆杆运动判断。</p>
+          <div class="answer">碰撞瞬时 v<sub>1</sub>=-3m/s，v<sub>2</sub>=6m/s；全系统质心速度为 18/7m/s。对 m<sub>2</sub>-m<sub>3</sub> 子系统，能量足以过顶，摆杆可越过最高点。</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="coverage">
+      <div class="section-head">
+        <h2>章节覆盖情况</h2>
+        <p>按你目前上传的例题统计，下面这些章节还可以继续补素材。</p>
+      </div>
+      <div class="coverage">
+        <article class="card">
+          <span class="tag blue">很多</span>
+          <h3>第 2-3 章</h3>
+          <p>平面/空间力系、刚架、约束和摩擦题很多，已经比较充足。</p>
+        </article>
+        <article class="card">
+          <span class="tag amber">很多</span>
+          <h3>第 4-5 章</h3>
+          <p>点的运动学和刚体平面运动题不少，尤其是机构速度分析。</p>
+        </article>
+        <article class="card">
+          <span class="tag red">偏少</span>
+          <h3>第 6-7 章</h3>
+          <p>新增了碰撞、冲量、质心运动综合题，覆盖已经明显加强。</p>
+        </article>
+        <article class="card">
+          <span class="tag green">最少</span>
+          <h3>第 8 章</h3>
+          <p>达朗贝尔、虚位移、虚功题最少。你可以优先找这一章的题。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll("#extracted .card, #extra .card").forEach((card) => {
+      const title = card.querySelector("h3")?.textContent || "";
+      const match = title.match(/^(\d+)\./);
+      if (!match) return;
+      const id = match[1].padStart(2, "0");
+      const url = `exercise-detail.html?id=${id}`;
+      card.classList.add("exercise-card");
+      card.tabIndex = 0;
+      card.setAttribute("role", "link");
+      card.setAttribute("aria-label", `查看${title}详情`);
+      if (!card.querySelector(".open-detail")) {
+        const link = document.createElement("span");
+        link.className = "open-detail";
+        link.textContent = "查看题目详情";
+        card.appendChild(link);
+      }
+      card.addEventListener("click", () => {
+        window.location.href = url;
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          window.location.href = url;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

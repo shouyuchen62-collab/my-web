@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例题 5：圆盘沿圆弧纯滚动</title>
+  <link rel="stylesheet" href="problem-style.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="../theory-mechanics.html#practice">大学理论力学</a><a class="back" href="../theory-mechanics.html#practice">返回例题库</a></nav></header>
+  <main>
+    <section class="hero">
+      <span class="tag">运动学 · 纯滚动</span>
+      <h1>圆盘在固定圆弧轨道上的纯滚动</h1>
+      <p>半径 a 的圆盘在半径 R 的固定圆弧内侧纯滚动。圆盘质心 C 沿半径 R-a 的圆轨迹运动，设 C 的角位置为 &theta;。求圆盘自转角速度与质心加速度。</p>
+    </section>
+    <div class="grid">
+      <article class="card">
+        <h2>解析步骤</h2>
+        <ol>
+          <li>质心速度为 v<sub>C</sub> = (R-a)&theta;&#775;。</li>
+          <li>接触点相对固定轨道速度为零，因此圆盘自转满足纯滚动约束。</li>
+          <li>内侧滚动时自转方向与质心绕圆心转动方向相反。</li>
+        </ol>
+        <div class="formula">v<sub>C</sub> = a&omega;<sub>s</sub></div>
+        <div class="formula">&omega;<sub>s</sub> = (R-a)&theta;&#775;/a</div>
+      </article>
+      <aside class="card result">
+        <h2>结果</h2>
+        <div class="formula">a<sub>&tau;</sub> = (R-a)&theta;&#776;</div>
+        <div class="formula">a<sub>n</sub> = (R-a)&theta;&#775;²</div>
+        <p>矢量方向：切向加速度沿轨道切线，法向加速度指向圆弧中心。</p>
+        <h3>检查点</h3>
+        <ul>
+          <li>不要把轨道半径 R 直接当作质心轨迹半径。</li>
+          <li>纯滚动约束取决于接触点速度为零。</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="next"><a href="problem-04.html">上一题</a><a href="problem-06.html">下一题</a></div>
+  </main>
+</body>
+</html>

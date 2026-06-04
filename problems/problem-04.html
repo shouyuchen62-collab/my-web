@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例题 4：曲柄滑块机构</title>
+  <link rel="stylesheet" href="problem-style.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="../theory-mechanics.html#practice">大学理论力学</a><a class="back" href="../theory-mechanics.html#practice">返回例题库</a></nav></header>
+  <main>
+    <section class="hero">
+      <span class="tag">运动学 · 约束微分</span>
+      <h1>曲柄滑块机构速度与加速度</h1>
+      <p>曲柄 OA 长 r，以恒角速度 &omega; 转动；连杆 AB 长 l，B 为水平滑块。曲柄与水平线夹角为 &theta;。求滑块速度和加速度表达式。</p>
+    </section>
+    <div class="grid">
+      <article class="card">
+        <h2>解析步骤</h2>
+        <p>用几何约束写出滑块位移 x：</p>
+        <div class="formula">x = r cos&theta; + &radic;(l² - r² sin²&theta;)</div>
+        <p>令 &theta;&#775; = &omega;，对时间求导。若 r/l 较小，可使用近似展开。</p>
+        <div class="formula">x &approx; l + r cos&theta; - (r²/2l)sin²&theta;</div>
+        <div class="formula">v<sub>B</sub> = x&#775; &approx; -r&omega;sin&theta; - (r²&omega;/2l)sin2&theta;</div>
+      </article>
+      <aside class="card result">
+        <h2>结果</h2>
+        <p>近似加速度为：</p>
+        <div class="formula">a<sub>B</sub> = x&#776; &approx; -r&omega;²cos&theta; - (r²&omega;²/l)cos2&theta;</div>
+        <h3>检查点</h3>
+        <ul>
+          <li>第二项来自连杆有限长度，不是简单曲柄投影。</li>
+          <li>若 l &rarr; &infin;，退化为 v = -r&omega;sin&theta;，a = -r&omega;²cos&theta;。</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="next"><a href="problem-03.html">上一题</a><a href="problem-05.html">下一题</a></div>
+  </main>
+</body>
+</html>

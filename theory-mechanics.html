@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大学理论力学课程网站</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5c6674;
+      --line: #d8dee8;
+      --paper: #f6f8fb;
+      --panel: #ffffff;
+      --blue: #2457c5;
+      --teal: #0f766e;
+      --amber: #b7791f;
+      --red: #b91c1c;
+      --green: #2f855a;
+      --shadow: 0 14px 34px rgba(26, 39, 60, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+      line-height: 1.68;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(216, 222, 232, 0.9);
+      background: rgba(246, 248, 251, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      width: min(1200px, calc(100% - 36px));
+      min-height: 64px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 4px 4px 0 #f3c85b;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 8px 9px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: #e8edf5;
+    }
+
+    .hero {
+      color: #fff;
+      background:
+        linear-gradient(116deg, rgba(17, 29, 44, 0.95), rgba(13, 73, 82, 0.82)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.14), rgba(255,255,255,0.14) 1px, transparent 1px, transparent 42px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.10), rgba(255,255,255,0.10) 1px, transparent 1px, transparent 42px);
+    }
+
+    .hero-inner {
+      width: min(1200px, calc(100% - 36px));
+      min-height: 560px;
+      margin: 0 auto;
+      padding: 68px 0 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 480px);
+      align-items: center;
+      gap: 44px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #b7e3dd;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 22px 0 0;
+      color: #dce8ef;
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 8px;
+      background: #f3c85b;
+      color: #17202a;
+      font-weight: 800;
+    }
+
+    .button.secondary {
+      color: #fff;
+      background: rgba(255,255,255,0.10);
+    }
+
+    .visual-board {
+      position: relative;
+      min-height: 380px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.32);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .formula-strip {
+      position: absolute;
+      left: 22px;
+      top: 22px;
+      display: grid;
+      gap: 10px;
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+    }
+
+    .formula-strip span {
+      display: inline-block;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      background: rgba(10, 18, 28, 0.42);
+    }
+
+    .diagram {
+      position: absolute;
+      inset: auto 16px 16px 16px;
+      height: 260px;
+    }
+
+    .content {
+      width: min(1200px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 42px 0 72px;
+    }
+
+    section {
+      margin-top: 36px;
+      scroll-margin-top: 88px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.22;
+    }
+
+    .section-head p {
+      max-width: 600px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 8px 24px rgba(26, 39, 60, 0.06);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.32;
+    }
+
+    .card p, .card li, td {
+      color: var(--muted);
+    }
+
+    .card ul, .card ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      margin-bottom: 12px;
+      padding: 0 9px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--teal);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tag.blue { background: var(--blue); }
+    .tag.amber { background: var(--amber); }
+    .tag.red { background: var(--red); }
+    .tag.green { background: var(--green); }
+
+    .formula {
+      margin: 12px 0;
+      padding: 14px;
+      overflow-x: auto;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 8px 8px 0;
+      background: #eef4ff;
+      color: #10213d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    .outline {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .outline-index {
+      position: sticky;
+      top: 86px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .outline-index a {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .outline-index a:hover {
+      color: var(--ink);
+      border-color: #aebbd0;
+    }
+
+    .chapter-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .chapter {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .chapter-num {
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .chapter h3 { margin: 0 0 8px; }
+    .chapter p { margin: 0 0 10px; color: var(--muted); }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .chapter-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .note-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 8px 12px;
+      border: 1px solid #b6c3d4;
+      border-radius: 8px;
+      background: #fff;
+      color: #2457c5;
+      font-weight: 800;
+    }
+
+    .note-link:hover {
+      border-color: #2457c5;
+      background: #eef4ff;
+    }
+
+    .wide {
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .canvas-card {
+      padding: 0;
+      overflow: hidden;
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      background: #fbfcff;
+    }
+
+    .media-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .media-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: block;
+      object-fit: cover;
+      background: #edf2f7;
+    }
+
+    .media-card .caption {
+      padding: 16px 18px 18px;
+    }
+
+    .media-card .caption p {
+      margin: 6px 0 0;
+    }
+
+    .note {
+      border-color: #f3c86b;
+      background: #fff8e7;
+      color: #60410c;
+    }
+
+    .method {
+      counter-reset: step;
+      display: grid;
+      gap: 12px;
+      padding-left: 0;
+    }
+
+    .method li {
+      list-style: none;
+      position: relative;
+      padding-left: 46px;
+    }
+
+    .method li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #17202a;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #edf2f7;
+      color: #253244;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .problem {
+      display: grid;
+      gap: 10px;
+    }
+
+    .problem-link {
+      display: block;
+      height: 100%;
+    }
+
+    .problem-link .card {
+      height: 100%;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .problem-link:hover .card {
+      transform: translateY(-3px);
+      border-color: #9fb0c9;
+      box-shadow: 0 16px 34px rgba(26, 39, 60, 0.12);
+    }
+
+    .problem .answer {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #f0f9f7;
+      color: #17443d;
+      font-weight: 700;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .meta span {
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .formula-item {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .formula-item b {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .nav-links { justify-content: flex-start; }
+
+      .hero-inner, .wide, .grid, .grid.two, .grid.four, .outline, .formula-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner { padding-top: 40px; }
+      .outline-index { position: static; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .chapter { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    @media (max-width: 560px) {
+      .nav, .content, .hero-inner {
+        width: min(100% - 24px, 1200px);
+      }
+
+      .nav-links a { padding: 6px 8px; }
+      .visual-board { min-height: 310px; }
+      .formula-strip { left: 14px; top: 14px; font-size: 17px; }
+      .diagram { height: 210px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">力</span>
+        <span>大学理论力学</span>
+      </a>
+      <div class="nav-links">
+        <a href="#overview">框架</a>
+        <a href="#syllabus">大纲</a>
+        <a href="#statics">静力学</a>
+        <a href="#kinematics">运动学</a>
+        <a href="#dynamics">动力学</a>
+        <a href="#teaching-aids">教具</a>
+        <a href="#formulas">公式</a>
+        <a href="#practice">例题</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">质点、刚体、约束、平衡、运动与能量</p>
+          <h1 id="page-title">理论力学课程网站</h1>
+          <p>这是一个面向大学理论力学复习与教学展示的单页网站：包含课程大纲、章节知识点、常用公式、教具图片、解题流程和典型例题。</p>
+          <div class="hero-actions">
+            <a class="button" href="#syllabus">查看课程大纲</a>
+            <a class="button secondary" href="#practice">进入例题训练</a>
+          </div>
+        </div>
+
+        <div class="visual-board" aria-label="理论力学示意图">
+          <div class="formula-strip">
+            <span>&Sigma;F = ma</span>
+            <span>&Sigma;M<sub>O</sub> = I<sub>O</sub>&alpha;</span>
+            <span>T + V = 常量</span>
+          </div>
+          <svg class="diagram" viewBox="0 0 520 270" role="img" aria-label="斜面滑块与力矢量示意">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#f3c85b"></path>
+              </marker>
+              <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#91cdf7"></path>
+              </marker>
+            </defs>
+            <path d="M42 226 L470 226 L470 198 L158 88 Z" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.55)" stroke-width="3"></path>
+            <g transform="translate(213 120) rotate(20)">
+              <rect x="0" y="0" width="92" height="58" rx="7" fill="#ffffff" stroke="#d9e7f5" stroke-width="3"></rect>
+              <line x1="46" y1="29" x2="152" y2="29" stroke="#f3c85b" stroke-width="7" marker-end="url(#arrow)"></line>
+              <line x1="46" y1="29" x2="46" y2="-78" stroke="#91cdf7" stroke-width="7" marker-end="url(#arrowBlue)"></line>
+              <line x1="46" y1="29" x2="46" y2="118" stroke="#ffb4a7" stroke-width="7" marker-end="url(#arrow)"></line>
+            </g>
+            <text x="365" y="155" fill="#f3c85b" font-size="22" font-weight="700">F</text>
+            <text x="205" y="34" fill="#c9efff" font-size="22" font-weight="700">N</text>
+            <text x="238" y="254" fill="#ffd3cb" font-size="22" font-weight="700">G</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="content">
+      <section id="overview">
+        <div class="section-head">
+          <h2>课程框架</h2>
+          <p>理论力学把复杂机械系统抽象为质点、质点系和刚体，用力、运动、动量和能量四条主线解决工程力学问题。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="tag blue">静力学</span>
+            <h3>力系与平衡</h3>
+            <p>研究物体在力作用下保持静止或匀速直线运动的条件，核心是受力图、力矩和约束反力。</p>
+            <div class="formula">&Sigma;F = 0，&Sigma;M<sub>O</sub> = 0</div>
+          </article>
+          <article class="card">
+            <span class="tag">运动学</span>
+            <h3>位置、速度、加速度</h3>
+            <p>只描述运动本身，不讨论力的来源；重点是坐标选择、相对运动和刚体平面运动。</p>
+            <div class="formula">v = dr/dt，a = dv/dt</div>
+          </article>
+          <article class="card">
+            <span class="tag amber">动力学</span>
+            <h3>力与运动的联系</h3>
+            <p>通过牛顿定律、动量定理、动能定理和达朗贝尔原理，把受力与运动状态联系起来。</p>
+            <div class="formula">&Sigma;F = ma，&Sigma;M<sub>C</sub> = I<sub>C</sub>&alpha;</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="syllabus">
+        <div class="section-head">
+          <h2>理论力学大纲</h2>
+          <p>按常见本科课程顺序整理，适合作为教学目录、复习清单或考前查漏补缺表。</p>
+        </div>
+        <div class="outline">
+          <aside class="outline-index" aria-label="大纲快速导航">
+            <a href="#c1">静力学基础</a>
+            <a href="#c2">力系简化</a>
+            <a href="#c3">刚体平衡</a>
+            <a href="#c4">质点运动学</a>
+            <a href="#c5">刚体运动学</a>
+            <a href="#c6">动力学基本定律</a>
+            <a href="#c7">动量与能量</a>
+            <a href="#c8">达朗贝尔原理</a>
+          </aside>
+          <div class="chapter-list">
+            <article class="chapter" id="c1">
+              <div class="chapter-num">第 1 章</div>
+              <div>
+                <h3>静力学公理与受力分析</h3>
+                <p>二力平衡、加减平衡力系、作用与反作用、刚化原理，以及柔索、光滑面、铰链、滚支座等约束模型。</p>
+                <div class="chip-row"><span class="chip">受力图</span><span class="chip">约束反力</span><span class="chip">力的投影</span></div>
+                <div class="chapter-actions"><a class="note-link" href="notes/chapter-01.html">查看识别笔记</a></div>
+              </div>
+            </article>
+            <article class="chapter" id="c2">
+              <div class="chapter-num">第 2 章</div>
+              <div>
+                <h3>平面力系与空间力系</h3>
+                <p>汇交力系、力偶系、一般力系的主矢与主矩，掌握力线平移定理和合力矩定理。</p>
+                <div class="chip-row"><span class="chip">力偶</span><span class="chip">主矢</span><span class="chip">主矩</span><span class="chip">简化中心</span></div>
+                <div class="chapter-actions"><a class="note-link" href="notes/chapter-02.html">查看识别笔记</a></div>
+              </div>
+            </article>
+            <article class="chapter" id="c3">
+              <div class="chapter-num">第 3 章</div>
+              <div>
+                <h3>刚体系统平衡与摩擦</h3>
+                <p>单刚体、多刚体系统、桁架与含摩擦平衡问题，关注未知量选择和临界摩擦状态。</p>
+                <div class="chip-row"><span class="chip">桁架</span><span class="chip">库仑摩擦</span><span class="chip">临界平衡</span></div>
+                <div class="chapter-actions"><a class="note-link" href="notes/chapter-03.html">查看识别笔记</a></div>
+              </div>
+            </article>
+            <article class="chapter" id="c4">
+              <div class="chapter-num">第 4 章</div>
+              <div>
+                <h3>质点运动学</h3>
+                <p>直角坐标、自然坐标、极坐标描述质点运动，建立速度与加速度的分量表达。</p>
+                <div class="chip-row"><span class="chip">切向加速度</span><span class="chip">法向加速度</span><span class="chip">曲率半径</span></div>
+                <div class="chapter-actions"><a class="note-link" href="notes/chapter-04.html">查看识别笔记</a></div>
+              </div>
+            </article>
+            <article class="chapter" id="c5">
+              <div class="chapter-num">第 5 章</div>
+              <div>
+                <h3>刚体基本运动和平面运动</h3>
+                <p>平动、定轴转动和平面运动，熟练使用速度瞬心法与基点法分析机构运动。</p>
+                <div class="chip-row"><span class="chip">角速度</span><span class="chip">角加速度</span><span class="chip">速度瞬心</span></div>
+                <div class="chapter-actions"><a class="note-link" href="notes/chapter-05.html">查看识别笔记</a></div>
+              </div>
+            </article>
+            <article class="chapter" id="c6">
+              <div class="chapter-num">第 6 章</div>
+              <div>
+                <h3>质点与刚体动力学</h3>
+                <p>牛顿第二定律、质点系动量、刚体定轴转动微分方程，以及转动惯量计算。</p>
+                <div class="chip-row"><span class="chip">牛顿方程</span><span class="chip">转动惯量</span><span class="chip">动力学方程</span></div>
+                <div class="chapter-actions"><a class="note-link" href="notes/chapter-06.html">查看识别笔记</a></div>
+              </div>
+            </article>
+            <article class="chapter" id="c7">
+              <div class="chapter-num">第 7 章</div>
+              <div>
+                <h3>动量、动量矩与能量方法</h3>
+                <p>冲量定理、动量守恒、动量矩定理、动能定理和机械能守恒，适合处理速度、碰撞与变位问题。</p>
+                <div class="chip-row"><span class="chip">冲量</span><span class="chip">功</span><span class="chip">动能</span><span class="chip">守恒律</span></div>
+                <div class="chapter-actions"><a class="note-link" href="notes/chapter-07.html">查看识别笔记</a></div>
+              </div>
+            </article>
+            <article class="chapter" id="c8">
+              <div class="chapter-num">第 8 章</div>
+              <div>
+                <h3>达朗贝尔原理与虚位移原理</h3>
+                <p>引入惯性力，把动力学问题转化为形式上的平衡问题；结合虚功思想分析约束系统。</p>
+                <div class="chip-row"><span class="chip">惯性力</span><span class="chip">虚功</span><span class="chip">广义坐标</span></div>
+                <div class="chapter-actions"><a class="note-link" href="notes/chapter-08.html">查看识别笔记</a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="statics">
+        <div class="section-head">
+          <h2>静力学要点</h2>
+          <p>静力学的关键不是背公式，而是把研究对象、约束反力、力矩方向和独立平衡方程整理清楚。</p>
+        </div>
+        <div class="wide">
+          <div class="card canvas-card">
+            <svg width="100%" height="100%" viewBox="0 0 420 320" role="img" aria-label="简支梁受力图">
+              <defs>
+                <marker id="loadArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"></path>
+                </marker>
+                <marker id="supportArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#2457c5"></path>
+                </marker>
+              </defs>
+              <rect x="72" y="146" width="286" height="14" fill="#253244"></rect>
+              <polygon points="92,160 60,230 124,230" fill="#e9eef6" stroke="#253244" stroke-width="3"></polygon>
+              <circle cx="318" cy="220" r="16" fill="#e9eef6" stroke="#253244" stroke-width="3"></circle>
+              <line x1="318" y1="160" x2="318" y2="204" stroke="#253244" stroke-width="3"></line>
+              <line x1="212" y1="74" x2="212" y2="140" stroke="#b91c1c" stroke-width="6" marker-end="url(#loadArrow)"></line>
+              <text x="193" y="60" fill="#b91c1c" font-size="22" font-weight="700">P</text>
+              <text x="54" y="260" fill="#253244" font-size="18">铰支座</text>
+              <text x="276" y="260" fill="#253244" font-size="18">滚支座</text>
+              <line x1="92" y1="230" x2="92" y2="188" stroke="#2457c5" stroke-width="5" marker-end="url(#supportArrow)"></line>
+              <line x1="318" y1="220" x2="318" y2="178" stroke="#2457c5" stroke-width="5" marker-end="url(#supportArrow)"></line>
+            </svg>
+          </div>
+          <div class="card">
+            <h3>平面一般力系平衡</h3>
+            <p>刚体在平面内受到多个力作用时，平衡方程通常选为两个投影方程加一个力矩方程。</p>
+            <div class="formula">&Sigma;F<sub>x</sub> = 0，&Sigma;F<sub>y</sub> = 0，&Sigma;M<sub>O</sub> = 0</div>
+            <ul>
+              <li>光滑接触面反力沿公法线，柔索拉力沿索方向，铰支座通常有两个未知分量。</li>
+              <li>力矩大小为 M<sub>O</sub>(F) = Fd，其中 d 是力对点 O 的垂直距离。</li>
+              <li>力偶只产生转动效应，力偶矩与取矩点无关。</li>
+              <li>含摩擦问题先判断是否达到极限状态，再使用 F &le; &mu;N 或 F = &mu;N。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="kinematics">
+        <div class="section-head">
+          <h2>运动学要点</h2>
+          <p>运动学先建立坐标和参数，再用导数关系把位置、速度、加速度串起来。</p>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h3>质点运动</h3>
+            <p>直角坐标适合分量关系清楚的问题；自然坐标适合轨迹已知的曲线运动；极坐标适合中心力和转动机构。</p>
+            <div class="formula">a = a<sub>&tau;</sub>t + a<sub>n</sub>n，a<sub>&tau;</sub> = dv/dt，a<sub>n</sub> = v²/&rho;</div>
+          </article>
+          <article class="card">
+            <h3>刚体平面运动</h3>
+            <p>任意平面运动可分解为随基点的平动与绕基点的转动。速度可用瞬心法快速求解，加速度仍要保留切向与法向项。</p>
+            <div class="formula">v<sub>B</sub> = v<sub>A</sub> + &omega; &times; r<sub>BA</sub></div>
+            <div class="formula">a<sub>B</sub> = a<sub>A</sub> + &alpha; &times; r<sub>BA</sub> + &omega; &times; (&omega; &times; r<sub>BA</sub>)</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="dynamics">
+        <div class="section-head">
+          <h2>动力学要点</h2>
+          <p>动力学题通常有多条路线：力方程适合求加速度，能量法适合求速度，动量法适合冲击和短时过程。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方法</th>
+                <th>核心表达</th>
+                <th>适合问题</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>牛顿第二定律</td>
+                <td>&Sigma;F = ma，&Sigma;M<sub>C</sub> = I<sub>C</sub>&alpha;</td>
+                <td>求瞬时加速度、约束反力、刚体定轴转动。</td>
+              </tr>
+              <tr>
+                <td>动量定理</td>
+                <td>外力冲量 = 动量增量</td>
+                <td>碰撞、爆炸、短时间外力作用。</td>
+              </tr>
+              <tr>
+                <td>动量矩定理</td>
+                <td>&Sigma;M<sub>O</sub> = dH<sub>O</sub>/dt</td>
+                <td>转动系统、角动量守恒、中心力问题。</td>
+              </tr>
+              <tr>
+                <td>动能定理</td>
+                <td>&Sigma;W = T<sub>2</sub> - T<sub>1</sub></td>
+                <td>求速度和位移关系，避开复杂约束反力。</td>
+              </tr>
+              <tr>
+                <td>达朗贝尔原理</td>
+                <td>&Sigma;F + F<sub>惯</sub> = 0</td>
+                <td>把动力学问题形式上转化为静力平衡问题。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="teaching-aids">
+        <div class="section-head">
+          <h2>理论力学教具图片</h2>
+          <p>用于课堂展示和网页视觉说明的三张教具图，分别对应约束、力系、转动惯量与动力学建模。</p>
+        </div>
+        <div class="grid">
+          <article class="card media-card">
+            <img src="assets/inclined-plane-apparatus.png" alt="斜面小车、滑轮和悬挂重物的理论力学教具图">
+            <div class="caption">
+              <h3>斜面小车与悬挂重物</h3>
+              <p>适合讲解受力图、沿斜面分解、摩擦力、绳索约束和系统加速度。</p>
+            </div>
+          </article>
+          <article class="card media-card">
+            <img src="assets/pulley-system-apparatus.png" alt="滑轮组、绳索和砝码的理论力学教具图">
+            <div class="caption">
+              <h3>滑轮组与绳索约束</h3>
+              <p>适合讲解张力、约束方程、虚位移原理和机械优势。</p>
+            </div>
+          </article>
+          <article class="card media-card">
+            <img src="assets/rotation-inertia-apparatus.png" alt="转动惯量演示装置和旋转圆盘的理论力学教具图">
+            <div class="caption">
+              <h3>转动惯量演示装置</h3>
+              <p>适合讲解刚体定轴转动、角速度、角加速度、转动惯量和动能。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="formulas">
+        <div class="section-head">
+          <h2>常用公式索引</h2>
+          <p>把高频公式集中放在一起，便于解题时快速定位。</p>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-item">
+            <b>平面力系平衡</b>
+            <div class="formula">&Sigma;F<sub>x</sub> = 0，&Sigma;F<sub>y</sub> = 0，&Sigma;M<sub>O</sub> = 0</div>
+          </div>
+          <div class="formula-item">
+            <b>空间一般力系平衡</b>
+            <div class="formula">&Sigma;F<sub>x</sub>=&Sigma;F<sub>y</sub>=&Sigma;F<sub>z</sub>=0，&Sigma;M<sub>x</sub>=&Sigma;M<sub>y</sub>=&Sigma;M<sub>z</sub>=0</div>
+          </div>
+          <div class="formula-item">
+            <b>力对点与轴的矩</b>
+            <div class="formula">M<sub>O</sub> = r &times; F，M<sub>z</sub> = k &middot; (r &times; F)</div>
+          </div>
+          <div class="formula-item">
+            <b>自然坐标加速度</b>
+            <div class="formula">a<sub>&tau;</sub> = dv/dt，a<sub>n</sub> = v²/&rho;</div>
+          </div>
+          <div class="formula-item">
+            <b>极坐标速度与加速度</b>
+            <div class="formula">v = r&#775;e<sub>r</sub> + r&theta;&#775;e<sub>&theta;</sub>，a = (r&#776;-r&theta;&#775;²)e<sub>r</sub> + (r&theta;&#776;+2r&#775;&theta;&#775;)e<sub>&theta;</sub></div>
+          </div>
+          <div class="formula-item">
+            <b>刚体定轴转动</b>
+            <div class="formula">&omega; = d&theta;/dt，&alpha; = d&omega;/dt，&Sigma;M = I&alpha;</div>
+          </div>
+          <div class="formula-item">
+            <b>刚体平面运动</b>
+            <div class="formula">v<sub>B</sub> = v<sub>A</sub> + &omega; &times; r<sub>BA</sub></div>
+          </div>
+          <div class="formula-item">
+            <b>刚体平面运动加速度</b>
+            <div class="formula">a<sub>B</sub> = a<sub>A</sub> + &alpha;&times;r<sub>BA</sub> + &omega;&times;(&omega;&times;r<sub>BA</sub>)</div>
+          </div>
+          <div class="formula-item">
+            <b>平行轴定理</b>
+            <div class="formula">I<sub>O</sub> = I<sub>C</sub> + md²</div>
+          </div>
+          <div class="formula-item">
+            <b>动量矩定理</b>
+            <div class="formula">&Sigma;M<sub>O</sub> = dH<sub>O</sub>/dt，H<sub>C</sub> = I<sub>C</sub>&omega;</div>
+          </div>
+          <div class="formula-item">
+            <b>动能定理</b>
+            <div class="formula">&Sigma;W = T<sub>2</sub> - T<sub>1</sub></div>
+          </div>
+          <div class="formula-item">
+            <b>机械能守恒</b>
+            <div class="formula">T<sub>1</sub> + V<sub>1</sub> = T<sub>2</sub> + V<sub>2</sub></div>
+          </div>
+          <div class="formula-item">
+            <b>恢复系数</b>
+            <div class="formula">e = (v<sub>2</sub>' - v<sub>1</sub>') / (v<sub>1</sub> - v<sub>2</sub>)</div>
+          </div>
+          <div class="formula-item">
+            <b>虚位移原理</b>
+            <div class="formula">&Sigma;F<sub>i</sub>&middot;&delta;r<sub>i</sub> + &Sigma;M<sub>j</sub>&delta;&theta;<sub>j</sub> = 0</div>
+          </div>
+          <div class="formula-item">
+            <b>拉格朗日方程</b>
+            <div class="formula">d/dt(&part;L/&part;q&#775;<sub>k</sub>) - &part;L/&part;q<sub>k</sub> = Q<sub>k</sub></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="methods">
+        <div class="section-head">
+          <h2>通用解题方法</h2>
+          <p>很多题做不下去，并不是公式不会，而是研究对象、约束关系和未知量没有整理清楚。</p>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <h3>建模流程</h3>
+            <ol class="method">
+              <li>选研究对象，隔离单个物体或整个系统。</li>
+              <li>画受力图，标出已知力、约束反力、惯性力或力偶。</li>
+              <li>选坐标轴和正方向，让方程尽量简洁。</li>
+              <li>写约束条件，比如绳长不变、纯滚动或相对速度关系。</li>
+              <li>列方程并检查方程数与未知量数。</li>
+              <li>求解后做量纲、符号和极限情况检查。</li>
+            </ol>
+          </div>
+          <div class="card note">
+            <h3>高频易错点</h3>
+            <ul>
+              <li>把作用力和反作用力画在同一个受力图上。</li>
+              <li>忘记纯滚动刚体的约束条件 v<sub>C</sub> = R&omega;。</li>
+              <li>力矩方向符号不统一，导致方程整体错号。</li>
+              <li>把速度瞬心直接用于加速度计算，忽略切向和法向加速度。</li>
+              <li>能量法中把不做功的约束力误计入功。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="practice">
+        <div class="section-head">
+          <h2>典型例题库</h2>
+          <p>题目升级为综合型例题。点击题卡进入下级页面查看受力分析、约束方程、求解步骤和结论。</p>
+        </div>
+        <div class="card note" style="margin-bottom: 16px;">
+          <h3>新增：综合题库与答案</h3>
+          <p>已把你上传的例题图片识别为文字题目，并校核整理答案；不直接展示照片。</p>
+          <div class="chapter-actions"><a class="note-link" href="exercises.html">进入综合题库</a></div>
+        </div>
+        <div class="grid">
+          <a class="problem-link" href="problems/problem-01.html">
+            <article class="card problem">
+              <span class="tag blue">静力学</span>
+              <h3>1. 含摩擦斜面-滑轮系统的临界平衡</h3>
+              <p>斜面上物块通过轻绳绕过定滑轮连接悬挂重物，求保持静止的重物质量范围。</p>
+              <div class="meta"><span>难度：中高</span><span>摩擦方向判别</span><span>不等式平衡</span></div>
+            </article>
+          </a>
+          <a class="problem-link" href="problems/problem-02.html">
+            <article class="card problem">
+              <span class="tag blue">静力学</span>
+              <h3>2. 组合梁与斜拉杆支座反力</h3>
+              <p>水平梁受分布载荷和集中力，端部由斜拉杆约束，求铰支座反力与拉杆内力。</p>
+              <div class="meta"><span>难度：中高</span><span>等效载荷</span><span>力矩方程</span></div>
+            </article>
+          </a>
+          <a class="problem-link" href="problems/problem-03.html">
+            <article class="card problem">
+              <span class="tag blue">空间力系</span>
+              <h3>3. 空间杆件受力与轴矩平衡</h3>
+              <p>空间刚架在端点受力，求球铰、短杆和绳索反力，建立六个独立平衡方程。</p>
+              <div class="meta"><span>难度：高</span><span>矢量力矩</span><span>空间平衡</span></div>
+            </article>
+          </a>
+          <a class="problem-link" href="problems/problem-04.html">
+            <article class="card problem">
+              <span class="tag">运动学</span>
+              <h3>4. 曲柄滑块机构速度与加速度</h3>
+              <p>已知曲柄角速度与几何尺寸，求滑块速度、加速度和连杆角速度。</p>
+              <div class="meta"><span>难度：中高</span><span>相对运动</span><span>约束微分</span></div>
+            </article>
+          </a>
+          <a class="problem-link" href="problems/problem-05.html">
+            <article class="card problem">
+              <span class="tag">运动学</span>
+              <h3>5. 圆盘在固定圆弧轨道上的纯滚动</h3>
+              <p>圆盘沿圆弧内侧滚动，求质心速度、角速度和加速度关系。</p>
+              <div class="meta"><span>难度：中高</span><span>纯滚动</span><span>自然坐标</span></div>
+            </article>
+          </a>
+          <a class="problem-link" href="problems/problem-06.html">
+            <article class="card problem">
+              <span class="tag amber">动力学</span>
+              <h3>6. 有质量滑轮的阿特伍德机</h3>
+              <p>考虑滑轮转动惯量，求系统加速度与两侧绳张力，比较无质量滑轮结果。</p>
+              <div class="meta"><span>难度：中高</span><span>平动转动耦合</span><span>转动惯量</span></div>
+            </article>
+          </a>
+          <a class="problem-link" href="problems/problem-07.html">
+            <article class="card problem">
+              <span class="tag amber">动力学</span>
+              <h3>7. 圆柱沿粗糙斜面纯滚动</h3>
+              <p>均质圆柱从静止释放，求加速度、摩擦力方向和经过距离 s 后的速度。</p>
+              <div class="meta"><span>难度：中高</span><span>动能定理</span><span>摩擦不做功</span></div>
+            </article>
+          </a>
+          <a class="problem-link" href="problems/problem-08.html">
+            <article class="card problem">
+              <span class="tag red">碰撞</span>
+              <h3>8. 小球撞击可转动杆的冲击动力学</h3>
+              <p>小球水平撞击铰接杆端部，给定恢复系数，求碰后速度和杆角速度。</p>
+              <div class="meta"><span>难度：高</span><span>动量矩守恒</span><span>恢复系数</span></div>
+            </article>
+          </a>
+          <a class="problem-link" href="problems/problem-09.html">
+            <article class="card problem">
+              <span class="tag green">虚功</span>
+              <h3>9. 双滑块机构的虚位移求平衡力</h3>
+              <p>机构受载荷和外力作用，用虚位移原理求使系统平衡的驱动力。</p>
+              <div class="meta"><span>难度：高</span><span>约束关系</span><span>虚功方程</span></div>
+            </article>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>单页理论力学课程网站 · 适合课堂展示、课前预习、考前速查与知识框架整理</p>
+  </footer>
+</body>
+</html>

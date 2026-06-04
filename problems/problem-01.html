@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例题 1：含摩擦斜面-滑轮系统</title>
+  <link rel="stylesheet" href="problem-style.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="../theory-mechanics.html#practice">大学理论力学</a><a class="back" href="../theory-mechanics.html#practice">返回例题库</a></nav></header>
+  <main>
+    <section class="hero">
+      <span class="tag">静力学 · 临界平衡</span>
+      <h1>含摩擦斜面-滑轮系统的质量范围</h1>
+      <p>质量 m 的物块 A 放在倾角 &theta; 的粗糙斜面上，静摩擦系数为 &mu;。A 通过轻绳绕过光滑定滑轮与悬挂物 B 相连。求系统保持静止时 B 的质量 M 的范围。</p>
+    </section>
+    <div class="grid">
+      <article class="card">
+        <h2>解析步骤</h2>
+        <ol>
+          <li>取 A 为研究对象，沿斜面方向建立坐标。绳张力 T 沿斜面向上，重力分量 mg sin&theta; 沿斜面向下，法向力 N = mg cos&theta;。</li>
+          <li>取 B 为研究对象。静止时 T = Mg。</li>
+          <li>摩擦力方向不能先固定，要分别讨论 A 即将上滑和即将下滑两种极限状态。</li>
+        </ol>
+        <h3>A 即将上滑</h3>
+        <p>此时摩擦力沿斜面向下，大小为 &mu;N。</p>
+        <div class="formula">T - mg sin&theta; - &mu;mg cos&theta; = 0</div>
+        <h3>A 即将下滑</h3>
+        <p>此时摩擦力沿斜面向上。</p>
+        <div class="formula">T + &mu;mg cos&theta; - mg sin&theta; = 0</div>
+      </article>
+      <aside class="card result">
+        <h2>结果</h2>
+        <p>由 T = Mg 得到 B 的质量范围：</p>
+        <div class="formula">m(sin&theta; - &mu;cos&theta;) &le; M &le; m(sin&theta; + &mu;cos&theta;)</div>
+        <p>若左端为负值，物理上取 M &ge; 0。</p>
+        <h3>检查点</h3>
+        <ul>
+          <li>&mu; = 0 时退化为 M = m sin&theta;。</li>
+          <li>摩擦越大，可维持平衡的 M 范围越宽。</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="next"><a href="../theory-mechanics.html#practice">返回例题库</a><a href="problem-02.html">下一题</a></div>
+  </main>
+</body>
+</html>

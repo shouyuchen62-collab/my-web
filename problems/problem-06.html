@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例题 6：有质量滑轮的阿特伍德机</title>
+  <link rel="stylesheet" href="problem-style.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="../theory-mechanics.html#practice">大学理论力学</a><a class="back" href="../theory-mechanics.html#practice">返回例题库</a></nav></header>
+  <main>
+    <section class="hero">
+      <span class="tag">动力学 · 平动转动耦合</span>
+      <h1>有质量滑轮的阿特伍德机</h1>
+      <p>质量 m<sub>1</sub>、m<sub>2</sub> 的物体由轻绳连接，绳绕过半径 R、转动惯量 I 的定滑轮。绳不打滑，m<sub>2</sub> &gt; m<sub>1</sub>。求加速度和两侧张力。</p>
+    </section>
+    <div class="grid">
+      <article class="card">
+        <h2>解析步骤</h2>
+        <p>设 m<sub>2</sub> 向下为正，加速度为 a。两侧张力不同，分别为 T<sub>1</sub>、T<sub>2</sub>。</p>
+        <div class="formula">T<sub>1</sub> - m<sub>1</sub>g = m<sub>1</sub>a</div>
+        <div class="formula">m<sub>2</sub>g - T<sub>2</sub> = m<sub>2</sub>a</div>
+        <div class="formula">(T<sub>2</sub> - T<sub>1</sub>)R = I&alpha;，a = R&alpha;</div>
+      </article>
+      <aside class="card result">
+        <h2>结果</h2>
+        <div class="formula">a = (m<sub>2</sub>-m<sub>1</sub>)g / (m<sub>1</sub>+m<sub>2</sub>+I/R²)</div>
+        <div class="formula">T<sub>1</sub> = m<sub>1</sub>(g+a)，T<sub>2</sub> = m<sub>2</sub>(g-a)</div>
+        <h3>检查点</h3>
+        <ul>
+          <li>I 越大，等效惯量越大，加速度越小。</li>
+          <li>I = 0 时，T<sub>1</sub> = T<sub>2</sub>，退化为理想滑轮。</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="next"><a href="problem-05.html">上一题</a><a href="problem-07.html">下一题</a></div>
+  </main>
+</body>
+</html>

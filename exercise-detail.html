@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例题详情</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5c6674;
+      --line: #d8dee8;
+      --paper: #f6f8fb;
+      --panel: #fff;
+      --blue: #2457c5;
+      --teal: #0f766e;
+      --amber: #b7791f;
+      --red: #b91c1c;
+      --green: #2f855a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+      line-height: 1.72;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 248, 251, 0.94);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      width: min(980px, calc(100% - 32px));
+      min-height: 62px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { font-weight: 900; }
+    .back, .next a {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #334155;
+      font-weight: 900;
+    }
+    main {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 64px;
+    }
+    .hero {
+      padding: 28px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(118deg, #17202a, #0f766e);
+    }
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.15;
+    }
+    .hero p {
+      max-width: 820px;
+      margin: 0;
+      color: #dce8ef;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      margin-right: 6px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .tag.blue { background: var(--blue); }
+    .tag.amber { background: var(--amber); }
+    .tag.red { background: var(--red); }
+    .tag.green { background: var(--green); }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      margin-top: 18px;
+      align-items: start;
+    }
+    .card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 8px 24px rgba(26, 39, 60, 0.06);
+    }
+    h2 { margin: 0 0 10px; font-size: 24px; }
+    p, li { color: var(--muted); }
+    ul { margin: 10px 0 0; padding-left: 22px; }
+    .formula {
+      margin: 12px 0;
+      padding: 13px 14px;
+      overflow-x: auto;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 8px 8px 0;
+      background: #eef4ff;
+      color: #10213d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+    .answer {
+      padding: 14px;
+      border-radius: 8px;
+      background: #f0f9f7;
+      color: #17443d;
+      font-weight: 900;
+    }
+    .check {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid #f3c86b;
+      border-radius: 8px;
+      background: #fff8e7;
+      color: #60410c;
+    }
+    .solution {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      background: #f6f8ff;
+    }
+    .solution h2 { margin-bottom: 6px; }
+    .solution ol { margin: 8px 0 0; padding-left: 22px; }
+    .solution li { margin: 6px 0; color: #384355; }
+    .diagram-box {
+      margin-top: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcff;
+    }
+    .diagram-box svg {
+      width: 100%;
+      min-height: 260px;
+      display: block;
+    }
+    .diagram-caption {
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .diagram-box line,
+    .diagram-box path,
+    .diagram-box circle,
+    .diagram-box rect,
+    .diagram-box polygon {
+      vector-effect: non-scaling-stroke;
+    }
+    .next {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 800px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+      .layout { grid-template-columns: 1fr; }
+      .hero, .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="exercises.html">综合题库</a>
+      <a class="back" href="exercises.html">返回题库</a>
+    </nav>
+  </header>
+  <main id="app"></main>
+
+  <script>
+    const exercises = [
+      {
+        id: "01",
+        tags: [["第 2 章", "blue"], ["空间力系", ""]],
+        title: "力对 z 轴之矩",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "已知空间几何尺寸 β=30°，a=1cm，b=2.5cm，c=2cm，F=1N。求图中力 F 对 z 轴之矩。",
+        answer: "M_z(F) = 3√3/1000 N·m。",
+        formulas: ["M_z = k · (r × F)", "M_z(F) = F_x y - F_y x"],
+        notes: ["这是空间力系中“力对轴之矩”的题，关键是先把力 F 分解，再取 z 轴分量。"]
+      },
+      {
+        id: "02",
+        tags: [["第 2 章", "blue"], ["平面力系", ""]],
+        title: "平面力系合力与合力作用线",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "平面力系中 F1=160N，F2=200N，M=400N·cm，结构尺寸如图。求合力大小、方向及作用线位置。",
+        answer: "合力 F_R=120N，方向竖直向上；由等效力矩确定作用线距离 d=190/3 cm。",
+        formulas: ["F_Rx = 0，F_Ry = 120N", "d = M_O / F_R"],
+        notes: ["原图答案把合力方向标为向上；若重新取矩点，注意力偶 M 的正负号。"]
+      },
+      {
+        id: "03",
+        tags: [["第 2 章", "blue"], ["平面力系", ""]],
+        title: "三力与力偶的合成",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "平面力系中 F1=10N，F2=40N，F3=40N，M=30N·m。求合力并画出等效力。",
+        answer: "F_Rx=30N，F_Ry=-40N，F_R=50N，方向满足 tanα=-4/3；合力矩 M_O=300N·m。",
+        formulas: ["F_R = √(30² + 40²) = 50N", "M_O = ΣM_O(F_i) + M"],
+        notes: ["这类题先求主矢，再求对选定点的主矩，最后用 d=M_O/F_R 定位合力作用线。"]
+      },
+      {
+        id: "04",
+        tags: [["第 3 章", "blue"], ["约束反力", ""]],
+        title: "连续梁支座约束力",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "连续梁受集中力 F=10kN、均布载荷 q=10kN/m、力偶 M=20kN·m，L=1m。求 A、B、D 支座反力。",
+        answer: "F_B=20√3/3 kN，F_Ay=10√3/3 kN，F_D=5kN。",
+        formulas: ["ΣF_x=0，ΣF_y=0，ΣM=0"],
+        notes: ["B 为斜杆或二力构件，反力沿杆方向；均布载荷要先等效为 qL。"]
+      },
+      {
+        id: "05",
+        tags: [["第 3 章", "blue"], ["刚架", ""]],
+        title: "矩形板与固定端、铰链反力",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "矩形板 ABCD 支承如图，自重不计。E 为固定端约束，D、A 为光滑铰链，已知 q=20kN/m，M=50kN·m，F=10kN。求 A、E 处约束力。",
+        answer: "F_Ay=52.5kN，F_Ey=37.5kN，F_Ex=0，F_Ax=F_AD=0。",
+        formulas: ["ΣM_A=0", "ΣF_x=0，ΣF_y=0"],
+        notes: ["由 D 点取矩先得 F_Ay=52.5kN。", "由 A 点取矩得 F_Ey=37.5kN。", "水平分量由平衡关系可得为 0。"]
+      },
+      {
+        id: "06",
+        tags: [["第 3 章", "blue"], ["刚架", ""]],
+        title: "结构 C 点铰接的支座反力",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "结构如图，C 处为铰链，自重不计。已知 F=100kN，q=20kN/m，M=50kN·m，求 A、B 两支座约束力。",
+        answer: "F_Ay=50kN，F_By=90kN，F_Ax=30kN，F_Bx=30kN。",
+        formulas: ["ΣF=0", "ΣM_C=0"],
+        notes: ["可把结构在 C 铰处分成两个刚体分别列平衡方程。"]
+      },
+      {
+        id: "07",
+        tags: [["第 3 章", "blue"], ["绳滑轮约束", ""]],
+        title: "直杆-曲杆-滑轮系统支座力",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "支架由直杆 AD、直角曲杆 BE 和定滑轮 D 组成。已知 AC=CD=AB=1m，R=0.3m，P=100N，A、B、C 处铰接，求支座 A、B 的约束力。",
+        answer: "A 点反力 N_1x=-230N，N_1y=-100N；B 点反力 N_2x=230N，N_2y=283N。绳张力按滑轮约束取 T=P=100N。",
+        formulas: ["T = P", "ΣF_x=0", "ΣF_y=0", "ΣM=0"],
+        notes: ["负号表示该分量与所设正方向相反。", "求解时可先隔离滑轮，由两段绳张力合成滑轮对杆件的作用力，再分别对直杆 AD、曲杆 BE 列平衡方程。"]
+      },
+      {
+        id: "08",
+        tags: [["第 3 章", "blue"], ["空间/摩擦", ""]],
+        title: "摩擦杆与半圆槽平衡",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "杆 CB 重 P，靠在半圆形悬臂梁中。已知 P=2kN、a=0.4m，C、B 处静滑动摩擦系数 f_s=0.25。求使系统处于平衡静止状态时，铅垂力 F 的最小值及相应的 A、B、C 处约束力。",
+        answer: "摩擦临界条件为 F_s≤f_sN；按图中几何和临界平衡关系，可见判据 100 ≤ 0.6(F-90)，对应 F ≥ 800/3N。求最小 F 时取临界状态 F_s=f_sN。",
+        formulas: ["F_s ≤ f_sN", "f_s=0.25", "临界平衡：F_s=f_sN"],
+        notes: ["先判断外力 F 逐渐增大时杆 CB 的相对滑动趋势，再确定 B、C 两处摩擦力方向。", "最小 F 对应临界静摩擦状态，取 F_s=f_sN 后列杆 CB 的平衡方程。", "半圆形悬臂梁的 A、B、C 处约束力由整体平衡和接触力反向作用关系求得。"]
+      },
+      {
+        id: "09",
+        tags: [["第 5 章", "amber"], ["四连杆", ""]],
+        title: "四连杆机构角速度",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "四连杆机构中曲柄 OA 以角速度 ω0 转动，OA=O1B=r，瞬时 AB ⟂ O1B。求 O1B 杆角速度。",
+        answer: "ω_B = (√2/2)ω0。",
+        formulas: ["v_A = ω0 r", "v_A cos45° = v_B"],
+        notes: ["本题可用速度投影定理或瞬心法。"]
+      },
+      {
+        id: "10",
+        tags: [["第 5 章", "amber"], ["刚体速度", ""]],
+        title: "直角三角形板速度分析",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "ABC 为直角三角形板，OA 水平，BD 铅垂，AC=10cm，BC=45cm，BD=40cm，OA 杆角速度 ω=6rad/s。求 C 点速度和 BD 杆角速度。",
+        answer: "v_A=v_C=0.6m/s，v_B=1.8m/s，ω_BD=v_B/0.4=4.5rad/s。",
+        formulas: ["v = ωr", "ω_BD = v_B / BD"],
+        notes: ["注意单位换算：10cm=0.1m，40cm=0.4m。"]
+      },
+      {
+        id: "11",
+        tags: [["第 5 章", "amber"], ["平面机构", ""]],
+        title: "多杆机构角速度",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "已知 OA=20cm，ω=3rad/s，AB=20√3cm，BC=BD=30cm，DE=40cm；在 φ=θ=30°，DE∥AB 且 BD、OA 铅垂时，求各杆角速度。",
+        answer: "v_A=60√3 cm/s，ω_AB=2√3 rad/s，ω_BC=2√3 rad/s，ω_BD=2√3 rad/s，ω_DE≈√3/2 rad/s。",
+        formulas: ["v = ωr", "v_B = v_A + ω_AB × r_BA"],
+        notes: ["用速度投影定理逐杆建立约束关系，DE 的角速度由 D、E 两端速度关系确定。"]
+      },
+      {
+        id: "12",
+        tags: [["第 5 章", "amber"], ["速度合成", ""]],
+        title: "杆 OA 与滑块 B 的速度、加速度",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "竖直杆 OA 和 AB 在 A 处铰接，OA=30cm，AB=40cm，B 端沿水平面运动，v_B=10cm/s。在图示位置 OA 铅垂，φ=30°。求 AB 杆角速度和加速度。",
+        answer: "v_B=0.1m/s，ω_AB=1/(20√3) rad/s，α_AB=√3/18 rad/s²。",
+        formulas: ["v_B = v_A + v_BA"],
+        notes: ["高清图中给出 v_B∥v_A、ω_AB=1/3 rad/s 的中间关系。", "结合几何投影可得 α_AB=√3/18 rad/s²。"]
+      },
+      {
+        id: "13",
+        tags: [["第 5 章", "amber"], ["圆轮-连杆", ""]],
+        title: "圆轮、连杆与水平杆的角速度",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "AB、CD 两杆分别绕 A 轴和 C 轴转动，圆轮半径 R，AB=L，图示位置 CD 水平、CE=L，AB 与水平夹角为 φ。求 CD 杆角速度。",
+        answer: "v_B=ωL，v_E=v_B cosφ，ω_CD=v_E/CE=ωcosφ。",
+        formulas: ["ω_CD = ω cosφ"],
+        notes: ["圆轮中心 B 相对杆 CD 的约束速度要投影到 CD 杆运动方向。"]
+      },
+      {
+        id: "14",
+        tags: [["第 5 章", "amber"], ["曲柄滑块", ""]],
+        title: "圆环曲柄机构角速度与角加速度",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "半径为 R 的圆环绕固定点 D 轴转动，曲杆 ABC 在 A 端与套筒铰接，OA 水平时圆环以匀速度 v 运动。求图示位置 OD 铅垂、OA 水平时圆环角速度和角加速度。",
+        answer: "ω=v/R，a_C=2v²/R，α=4v³/R²。",
+        formulas: ["ω = v/R", "α = 4v³/R²"],
+        notes: ["题中存在套筒和圆环接触约束，加速度需要沿法向和切向分解。"]
+      },
+      {
+        id: "15",
+        tags: [["第 6 章", "red"], ["滑轮动力学", ""]],
+        title: "均质滑轮与两重物",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "均质滑轮重 W，绳质量不计且不可伸长，重物 A、B 重分别为 P1、P2，A 向下加速度为 a_A。求轴承 O 处反力。",
+        answer: "T1=P1(1-a_A/g)，T2=P2(1+r2 a_A/(r1 g))；F_O=T1+T2+W。",
+        formulas: ["ΣM_O = I_O α", "a = rα"],
+        notes: ["两侧半径不同，两个重物加速度大小一般不同。"]
+      },
+      {
+        id: "16",
+        tags: [["第 6 章", "red"], ["刚体动力学", ""]],
+        title: "三棱柱体与斜杆加速度",
+        source: "来自上传例题图，已做文字化整理",
+        problem: "三棱柱体 D 在水平面上，斜面倾角 α，杆 AB 质量 m2，D 质量 m1，系统初始静止且无摩擦。求三棱柱体和杆 AB 的加速度。",
+        answer: "a_D = m2 g sinα cosα /(m1 + m2 sin²α)；a_AB = m1 g sinα /(m1 + m2 sin²α)。",
+        formulas: ["m1 a_D = N sinα", "m2 g sinα - N sinα = m2 a_AB"],
+        notes: ["这是典型的无摩擦相对运动动力学题，重点是约束加速度关系。"]
+      },
+      {
+        id: "17",
+        tags: [["第 8 章", "green"], ["虚功", ""]],
+        title: "剪式千斤顶虚功",
+        source: "补充例题",
+        problem: "剪式机构两杆长 l，夹角为 2θ，顶部承受载荷 P，水平丝杆施加拉力 F。忽略摩擦，求平衡所需 F。",
+        answer: "F = P tanθ / 2。",
+        formulas: ["Fδx - Pδy = 0"],
+        notes: ["这题用于补足第 8 章虚位移原理。"]
+      },
+      {
+        id: "18",
+        tags: [["第 8 章", "green"], ["达朗贝尔", ""]],
+        title: "电梯中摆球等效平衡",
+        source: "补充例题",
+        problem: "电梯以加速度 a 向上运动，摆球质量 m，用达朗贝尔原理求绳张力和等效重力。",
+        answer: "T=m(g+a)，等效重力加速度 g_e=g+a。",
+        formulas: ["F_I = -ma"],
+        notes: ["若电梯向下加速，则等效重力为 g-a。"]
+      },
+      {
+        id: "19",
+        tags: [["第 7 章", "red"], ["碰撞", ""]],
+        title: "两小球一维碰撞",
+        source: "补充例题",
+        problem: "m1 以速度 v 撞向静止的 m2，恢复系数 e。求碰后速度。",
+        answer: "v1'=(m1-em2)v/(m1+m2)，v2'=(1+e)m1v/(m1+m2)。",
+        formulas: ["m1v = m1v1' + m2v2'", "e = (v2' - v1') / v"],
+        notes: ["这题用于补足碰撞和恢复系数。"]
+      },
+      {
+        id: "20",
+        tags: [["第 7 章", "red"], ["动量矩", ""]],
+        title: "圆盘受切向冲量",
+        source: "补充例题",
+        problem: "半径 R、转动惯量 I 的圆盘静止，边缘受切向冲量 J。求冲后角速度。",
+        answer: "ω=JR/I。",
+        formulas: ["JR = Iω"],
+        notes: ["冲量矩等于动量矩增量。"]
+      },
+      {
+        id: "21",
+        tags: [["第 3 章", "blue"], ["摩擦", ""]],
+        title: "粗糙圆柱夹持自锁",
+        source: "补充例题",
+        problem: "圆柱被两粗糙平面夹持，接触处摩擦系数均为 μ。判断竖向载荷 P 下能否自锁。",
+        answer: "若所有接触处全反力均落在摩擦锥内，即 |F|≤μN，则可自锁；临界时 F=μN。",
+        formulas: ["tanφ_f = μ"],
+        notes: ["自锁判断本质上是摩擦角判断。"]
+      },
+      {
+        id: "22",
+        tags: [["第 4 章", "amber"], ["极坐标", ""]],
+        title: "质点极坐标运动",
+        source: "补充例题",
+        problem: "质点满足 r=bt，θ=kt²。求速度和加速度分量。",
+        answer: "v_r=b，v_θ=2bk t²；a_r=-4bk²t³，a_θ=6bkt。",
+        formulas: ["v = ṙe_r + rθ̇e_θ", "a = (r̈-rθ̇²)e_r + (rθ̈+2ṙθ̇)e_θ"],
+        notes: ["这是第 4 章极坐标公式的直接训练。"]
+      },
+      {
+        id: "23",
+        tags: [["第 6 章", "red"], ["运动微分方程", ""]],
+        title: "阻尼直线运动",
+        source: "补充例题",
+        problem: "质点质量 m，受阻力 F=-cv，初速度 v0。求 v(t)。",
+        answer: "v(t)=v0 e^(-ct/m)。",
+        formulas: ["m dv/dt = -cv"],
+        notes: ["分离变量积分即可。"]
+      },
+      {
+        id: "24",
+        tags: [["第 7 章", "red"], ["能量法", ""]],
+        title: "弹簧-滑块-圆盘系统",
+        source: "补充例题",
+        problem: "滑块带动半径 R、转动惯量 I 的圆盘无滑动转动，弹簧刚度 k，位移 x。求等效质量和频率。",
+        answer: "m_eq=m+I/R²，ω_n=√[k/(m+I/R²)]。",
+        formulas: ["T = 1/2mv² + 1/2I(v/R)²"],
+        notes: ["用动能把转动惯量折算成平动等效质量。"]
+      },
+      {
+        id: "25",
+        tags: [["第 5 章", "amber"], ["纯滚动机构", ""]],
+        title: "圆轮纯滚动与杆 AB 角速度",
+        source: "来自新增高清例题图，已做文字化整理",
+        problem: "平面机构如图，半径为 r 的圆轮作纯滚动，OA=r=20cm，AB=2r。图示位置 φ=30°，OA 的角速度 ω=3rad/s。求杆 AB 和圆轮的角速度。",
+        answer: "v_A=0.2×3=0.6m/s，v_B=√3ω_AB r，ω_AB=(3-√3)/2 rad/s；圆轮角速度 ω_轮=3(√3-1)/2 rad/s。",
+        formulas: ["v_A = ω·OA", "v_B = v_A + v_BA", "纯滚动：v_C = Rω_轮"],
+        notes: ["这是新增高清图中较完整的一道刚体平面运动题。", "关键是对杆 AB 使用速度合成，并对圆轮使用纯滚动约束。"]
+      },
+      {
+        id: "26",
+        tags: [["第 7 章", "red"], ["非弹性碰撞", ""]],
+        title: "A、B 粘连与细杆摆起",
+        source: "来自新增例题截图，已做文字化整理",
+        problem: "光滑水平面上 m_A=3kg，m_B=2kg，B 上铰接均质细杆 m_C=1kg、l=1m，系统初始静止。A 以 v_0=5m/s 水平撞 B，碰后 A、B 粘牢。求碰撞瞬时 A、B 共同速度 v_1 和杆初角速度 ω_0，系统全过程水平质心速度 v_C，以及细杆最大摆角 θ。",
+        answer: "v_1=m_Av_0/(m_A+m_B)=3m/s，ω_0=0；v_C=m_Av_0/(m_A+m_B+m_C)=2.5m/s；由能量式得 1-cosθ≈0.255，θ≈40°。",
+        formulas: ["m_Av_0=(m_A+m_B)v_1", "v_C=m_Av_0/(m_A+m_B+m_C)", "1/2(m_A+m_B)v_1^2=1/2(m_A+m_B+m_C)v_C^2+m_Cg(l/2)(1-cosθ)"],
+        notes: ["碰撞瞬间细杆尚未来得及摆动，所以杆初角速度取 0。", "水平面光滑，系统水平方向质心速度守恒。"]
+      },
+      {
+        id: "27",
+        tags: [["第 7 章", "red"], ["铅垂碰撞", ""]],
+        title: "小球落入圆盘中心",
+        source: "来自新增例题截图，已做文字化整理",
+        problem: "均质圆盘 M=4kg 静止于光滑水平台，小球 m=1kg 从 h=1.25m 处自由下落，竖直撞在圆盘圆心处并粘在一起。取 g=10m/s²，求小球落地碰前速度、碰撞过程中圆盘受到的碰撞冲量 I，以及碰撞后系统质心速度。",
+        answer: "v=√(2gh)=5m/s 向下；由竖直动量守恒得 v_C=1m/s 向下；圆盘受到冲量 I=Mv_C=4N·s 向下。水平面光滑，水平质心速度始终为 0。",
+        formulas: ["v=√(2gh)", "mv=(M+m)v_C", "I=Mv_C"],
+        notes: ["碰撞发生在圆盘圆心，不引起圆盘绕质心转动。", "竖直方向用碰撞前后动量关系求共同速度。"]
+      },
+      {
+        id: "28",
+        tags: [["第 7 章", "red"], ["动量矩", ""]],
+        title: "小球击中铰支均质杆",
+        source: "来自新增例题截图，已做文字化整理",
+        problem: "长 l=2m 的均质杆 AB 质量 m_1=2kg，A 端光滑铰支，杆竖直静止。小球 m_2=1kg 以 v_0=8m/s 水平撞击杆中点，完全非弹性，碰后小球嵌在杆上。求碰撞瞬时杆角速度 ω、碰后系统质心高度上升最大值，以及 A 处碰撞瞬时约束力冲量。",
+        answer: "按题干数值校核：I_A=(1/3)m_1l^2+m_2(l/2)^2=11/3 kg·m²，ω=m_2v_0(l/2)/I_A=24/11 rad/s。若碰后动能全转为重力势能，Δh_G≈0.30m。A 处水平冲量 J_A=(m_1+m_2)ω(l/2)-m_2v_0=-16/11N·s，方向与小球入射方向相反。",
+        formulas: ["m_2v_0(l/2)=I_Aω", "1/2I_Aω²=(m_1+m_2)gΔh_G", "J_A=(m_1+m_2)v_G-m_2v_0"],
+        notes: ["截图简答中写 ω=3rad/s，但代入题干 m_1=2kg、m_2=1kg、l=2m、v_0=8m/s 后应为 24/11rad/s。", "铰支点 A 的冲量对 A 点矩为 0，所以求角速度时可用对 A 点动量矩守恒。"]
+      },
+      {
+        id: "29",
+        tags: [["第 7 章", "red"], ["弹性碰撞", ""]],
+        title: "物块与带摆杆物体弹性碰撞",
+        source: "来自新增例题截图，已做文字化整理",
+        problem: "光滑水平面上，m_1=2kg 物块以 v_0=9m/s 撞向静止的 m_2=4kg，m_2 上铰接摆杆物体 m_3=1kg、l=1m，碰撞恢复系数 e=1。求碰撞瞬时 m_1、m_2 速度，系统水平恒定质心速度，并判断摆杆最大摆角。",
+        answer: "由一维弹性碰撞得 v_1=-3m/s，v_2=6m/s。若取 m_1、m_2、m_3 全系统，水平质心速度 v_C=m_1v_0/(m_1+m_2+m_3)=18/7m/s。对 m_2-m_3 子系统，碰后可用能量判断：初始动能相对质心的剩余能量大于 m_3g·2l，摆杆能越过最高点。",
+        formulas: ["m_1v_0=m_1v_1+m_2v_2", "e=(v_2-v_1)/v_0=1", "v_C=m_1v_0/(m_1+m_2+m_3)"],
+        notes: ["截图简答中的 v_1=-3m/s、v_2=6m/s 与弹性碰撞方程一致。", "截图给出的 3.6m/s 不是全系统质心速度；按题干三物体全系统应为 18/7m/s。", "以 m_2-m_3 子系统判断摆角时，平动质心动能与摆杆相对运动能量要分开。"]
+      }
+    ];
+
+    function diagramSvg(id) {
+      const arrow = `
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#b91c1c"></path>
+          </marker>
+          <marker id="blueArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#2457c5"></path>
+          </marker>
+        </defs>`;
+      const frame = (body, caption) => `
+        <div class="diagram-box">
+          <svg viewBox="0 0 520 300" role="img" aria-label="${caption}">
+            ${arrow}
+            ${body}
+          </svg>
+          <div class="diagram-caption">${caption}</div>
+        </div>`;
+
+      const diagrams = {
+        "01": frame(`
+          <line x1="80" y1="238" x2="430" y2="238" stroke="#253244" stroke-width="3"></line>
+          <line x1="120" y1="238" x2="120" y2="60" stroke="#253244" stroke-width="3"></line>
+          <line x1="120" y1="60" x2="270" y2="60" stroke="#253244" stroke-width="3"></line>
+          <line x1="270" y1="60" x2="380" y2="205" stroke="#253244" stroke-width="3"></line>
+          <line x1="270" y1="60" x2="230" y2="205" stroke="#253244" stroke-width="3"></line>
+          <line x1="380" y1="205" x2="230" y2="205" stroke="#253244" stroke-width="3"></line>
+          <line x1="300" y1="205" x2="205" y2="250" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="192" y="264" fill="#b91c1c" font-size="20">F</text>
+          <line x1="80" y1="238" x2="80" y2="40" stroke="#0f766e" stroke-width="3" marker-end="url(#blueArrow)"></line>
+          <text x="88" y="46" fill="#0f766e" font-size="20">z</text>
+          <text x="112" y="255" font-size="18">O</text><text x="246" y="52" font-size="18">a</text><text x="300" y="230" font-size="18">b,c</text>
+        `, "空间力对 z 轴之矩示意图"),
+        "02": frame(`
+          <path d="M120 240 L120 90 L360 90" fill="none" stroke="#253244" stroke-width="5"></path>
+          <line x1="350" y1="90" x2="270" y2="90" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="360" y="86" fill="#b91c1c" font-size="18">F1</text>
+          <line x1="210" y1="170" x2="270" y2="215" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="190" y="166" fill="#b91c1c" font-size="18">F2</text>
+          <path d="M300 140 A34 34 0 1 1 262 136" fill="none" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></path>
+          <text x="312" y="146" fill="#2457c5" font-size="18">M</text>
+          <text x="110" y="260" font-size="18">C</text><text x="356" y="106" font-size="18">A</text>
+        `, "平面力系合成示意图"),
+        "03": frame(`
+          <line x1="260" y1="40" x2="260" y2="260" stroke="#253244" stroke-width="2"></line>
+          <line x1="80" y1="150" x2="440" y2="150" stroke="#253244" stroke-width="2"></line>
+          <line x1="260" y1="90" x2="170" y2="90" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <line x1="260" y1="210" x2="350" y2="210" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <line x1="170" y1="150" x2="170" y2="230" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <path d="M345 122 A34 34 0 1 1 305 120" fill="none" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></path>
+          <text x="150" y="84" font-size="18">F1</text><text x="356" y="220" font-size="18">F2</text><text x="148" y="244" font-size="18">F3</text><text x="356" y="132" font-size="18">M</text>
+        `, "三力与力偶合成示意图"),
+        "04": frame(`
+          <line x1="70" y1="170" x2="450" y2="170" stroke="#253244" stroke-width="5"></line>
+          <polygon points="80,170 50,230 110,230" fill="#edf2f7" stroke="#253244" stroke-width="3"></polygon>
+          <circle cx="220" cy="198" r="18" fill="#edf2f7" stroke="#253244" stroke-width="3"></circle>
+          <rect x="400" y="194" width="42" height="12" fill="#edf2f7" stroke="#253244" stroke-width="3"></rect>
+          <line x1="350" y1="60" x2="350" y2="160" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="360" y="72" fill="#b91c1c" font-size="18">F</text>
+          <g stroke="#b91c1c" stroke-width="3"><line x1="180" y1="90" x2="180" y2="160"></line><line x1="210" y1="90" x2="210" y2="160"></line><line x1="240" y1="90" x2="240" y2="160"></line></g>
+          <path d="M300 132 A28 28 0 1 1 268 128" fill="none" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></path>
+          <text x="60" y="258">A</text><text x="212" y="232">B</text><text x="410" y="232">D</text>
+        `, "连续梁支座约束示意图"),
+        "05": frame(`
+          <rect x="180" y="90" width="210" height="120" fill="#fff" stroke="#253244" stroke-width="4"></rect>
+          <line x1="180" y1="210" x2="100" y2="210" stroke="#253244" stroke-width="5"></line>
+          <line x1="100" y1="180" x2="100" y2="240" stroke="#253244" stroke-width="6"></line>
+          <circle cx="180" cy="210" r="9" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <circle cx="390" cy="210" r="9" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="245" y1="70" x2="245" y2="105" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <g stroke="#b91c1c" stroke-width="3"><line x1="270" y1="70" x2="270" y2="105"></line><line x1="300" y1="70" x2="300" y2="105"></line><line x1="330" y1="70" x2="330" y2="105"></line></g>
+          <path d="M305 155 A34 34 0 1 1 266 152" fill="none" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></path>
+          <text x="98" y="172">E</text><text x="172" y="230">D</text><text x="392" y="230">A</text>
+        `, "矩形板固定端与铰链示意图"),
+        "06": frame(`
+          <path d="M110 230 L110 80 L360 80 L360 230" fill="none" stroke="#253244" stroke-width="5"></path>
+          <circle cx="250" cy="80" r="9" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <polygon points="110,230 82,270 138,270" fill="#edf2f7" stroke="#253244" stroke-width="3"></polygon>
+          <circle cx="360" cy="250" r="16" fill="#edf2f7" stroke="#253244" stroke-width="3"></circle>
+          <line x1="320" y1="28" x2="320" y2="75" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="330" y="42" fill="#b91c1c">F</text>
+          <g stroke="#b91c1c" stroke-width="3"><line x1="175" y1="35" x2="175" y2="75"></line><line x1="205" y1="35" x2="205" y2="75"></line><line x1="235" y1="35" x2="235" y2="75"></line></g>
+          <text x="104" y="292">A</text><text x="246" y="104">C</text><text x="356" y="284">B</text>
+        `, "C 点铰接刚架示意图"),
+        "07": frame(`
+          <line x1="105" y1="80" x2="105" y2="220" stroke="#253244" stroke-width="5"></line>
+          <line x1="105" y1="80" x2="290" y2="80" stroke="#253244" stroke-width="5"></line>
+          <line x1="105" y1="220" x2="290" y2="220" stroke="#253244" stroke-width="5"></line>
+          <line x1="290" y1="80" x2="290" y2="160" stroke="#253244" stroke-width="5"></line>
+          <line x1="290" y1="160" x2="390" y2="160" stroke="#253244" stroke-width="5"></line>
+          <circle cx="420" cy="160" r="28" fill="#fff" stroke="#253244" stroke-width="4"></circle>
+          <line x1="420" y1="188" x2="420" y2="245" stroke="#253244" stroke-width="3"></line>
+          <rect x="397" y="245" width="46" height="34" fill="#edf2f7" stroke="#253244" stroke-width="3"></rect>
+          <line x1="420" y1="245" x2="420" y2="280" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="432" y="274" fill="#b91c1c">P</text>
+          <text x="82" y="76">A</text><text x="82" y="236">B</text><text x="300" y="154">C</text><text x="428" y="154">D</text>
+          <text x="440" y="178">R</text>
+        `, "直杆-曲杆-滑轮系统示意图"),
+        "08": frame(`
+          <path d="M125 96 A145 145 0 0 0 270 241 A145 145 0 0 0 415 96" fill="none" stroke="#253244" stroke-width="5"></path>
+          <line x1="270" y1="96" x2="415" y2="96" stroke="#253244" stroke-width="4" stroke-dasharray="8 8"></line>
+          <line x1="270" y1="96" x2="270" y2="241" stroke="#253244" stroke-width="4" stroke-dasharray="8 8"></line>
+          <line x1="155" y1="140" x2="310" y2="240" stroke="#253244" stroke-width="5"></line>
+          <circle cx="155" cy="140" r="8" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <circle cx="310" cy="240" r="8" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="232" y1="190" x2="232" y2="255" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <line x1="270" y1="215" x2="270" y2="280" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></line>
+          <text x="214" y="276" fill="#b91c1c">P</text><text x="282" y="276" fill="#2457c5">F</text>
+          <text x="426" y="100">A</text><text x="138" y="136">C</text><text x="318" y="250">B</text>
+          <text x="188" y="168">a</text><text x="238" y="214">a/2</text><text x="288" y="238">a/2</text>
+        `, "摩擦杆与半圆槽示意图"),
+        "09": frame(`
+          <circle cx="115" cy="170" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <circle cx="405" cy="170" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="115" y1="170" x2="200" y2="100" stroke="#253244" stroke-width="5"></line>
+          <line x1="405" y1="170" x2="320" y2="100" stroke="#253244" stroke-width="5"></line>
+          <line x1="200" y1="100" x2="320" y2="100" stroke="#253244" stroke-width="5"></line>
+          <text x="105" y="194">O</text><text x="392" y="194">O1</text><text x="195" y="92">A</text><text x="320" y="92">B</text>
+          <path d="M135 150 A38 38 0 0 1 170 128" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#arrow)"></path>
+          <text x="158" y="150" fill="#b91c1c">ω0</text>
+        `, "四连杆机构示意图"),
+        "10": frame(`
+          <circle cx="115" cy="215" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="115" y1="215" x2="190" y2="120" stroke="#253244" stroke-width="5"></line>
+          <polygon points="190,120 405,210 190,210" fill="rgba(36,87,197,.08)" stroke="#253244" stroke-width="4"></polygon>
+          <line x1="405" y1="210" x2="405" y2="88" stroke="#253244" stroke-width="5"></line>
+          <circle cx="405" cy="88" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <text x="105" y="238">O</text><text x="183" y="112">A</text><text x="410" y="216">B</text><text x="188" y="228">C</text><text x="412" y="92">D</text>
+        `, "直角三角形板速度分析示意图"),
+        "11": frame(`
+          <circle cx="110" cy="95" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="110" y1="95" x2="185" y2="145" stroke="#253244" stroke-width="5"></line>
+          <line x1="185" y1="145" x2="315" y2="230" stroke="#253244" stroke-width="5"></line>
+          <line x1="315" y1="230" x2="410" y2="130" stroke="#253244" stroke-width="5"></line>
+          <line x1="315" y1="230" x2="420" y2="230" stroke="#253244" stroke-width="5"></line>
+          <line x1="420" y1="230" x2="420" y2="80" stroke="#253244" stroke-width="5"></line>
+          <circle cx="420" cy="80" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <text x="100" y="85">O</text><text x="185" y="137">A</text><text x="310" y="252">B</text><text x="426" y="235">C</text><text x="414" y="70">E</text>
+        `, "多杆机构角速度示意图"),
+        "12": frame(`
+          <line x1="180" y1="245" x2="430" y2="245" stroke="#253244" stroke-width="3"></line>
+          <circle cx="155" cy="70" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="155" y1="70" x2="155" y2="165" stroke="#253244" stroke-width="5"></line>
+          <line x1="155" y1="165" x2="365" y2="245" stroke="#253244" stroke-width="5"></line>
+          <rect x="342" y="228" width="48" height="34" fill="#edf2f7" stroke="#253244" stroke-width="3"></rect>
+          <line x1="365" y1="245" x2="425" y2="245" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="428" y="250" fill="#b91c1c">vB</text>
+          <text x="143" y="62">O</text><text x="145" y="184">A</text><text x="360" y="224">B</text>
+        `, "杆 OA 与滑块 B 示意图"),
+        "13": frame(`
+          <circle cx="170" cy="90" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="170" y1="90" x2="255" y2="190" stroke="#253244" stroke-width="5"></line>
+          <circle cx="255" cy="190" r="38" fill="#fff" stroke="#253244" stroke-width="4"></circle>
+          <line x1="255" y1="190" x2="390" y2="190" stroke="#253244" stroke-width="5"></line>
+          <line x1="390" y1="190" x2="455" y2="190" stroke="#253244" stroke-width="5"></line>
+          <circle cx="455" cy="190" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <text x="160" y="82">A</text><text x="252" y="185">B</text><text x="452" y="213">C</text><text x="388" y="214">E</text>
+        `, "圆轮-连杆与水平杆示意图"),
+        "14": frame(`
+          <circle cx="240" cy="150" r="92" fill="#fff" stroke="#253244" stroke-width="5"></circle>
+          <circle cx="240" cy="150" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="240" y1="150" x2="240" y2="242" stroke="#253244" stroke-width="4"></line>
+          <rect x="332" y="130" width="42" height="40" fill="#edf2f7" stroke="#253244" stroke-width="3"></rect>
+          <line x1="374" y1="150" x2="465" y2="150" stroke="#253244" stroke-width="5"></line>
+          <line x1="465" y1="150" x2="465" y2="242" stroke="#253244" stroke-width="5"></line>
+          <path d="M255 68 A90 90 0 0 1 330 132" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#arrow)"></path>
+          <text x="252" y="154">O</text><text x="332" y="126">A</text><text x="463" y="148">B</text><text x="462" y="264">C</text>
+        `, "圆环曲柄机构示意图"),
+        "15": frame(`
+          <circle cx="260" cy="125" r="70" fill="#fff" stroke="#253244" stroke-width="5"></circle>
+          <circle cx="260" cy="125" r="30" fill="#fff" stroke="#253244" stroke-width="4"></circle>
+          <line x1="190" y1="125" x2="190" y2="245" stroke="#253244" stroke-width="3"></line>
+          <line x1="290" y1="155" x2="290" y2="245" stroke="#253244" stroke-width="3"></line>
+          <rect x="166" y="245" width="48" height="34" fill="#edf2f7" stroke="#253244" stroke-width="3"></rect>
+          <rect x="266" y="245" width="48" height="34" fill="#edf2f7" stroke="#253244" stroke-width="3"></rect>
+          <line x1="190" y1="235" x2="190" y2="280" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="150" y="272" fill="#b91c1c">P1</text><text x="318" y="272" fill="#2457c5">P2</text><text x="267" y="118">O</text>
+        `, "均质滑轮与两重物示意图"),
+        "16": frame(`
+          <polygon points="145,245 365,245 365,90" fill="rgba(36,87,197,.08)" stroke="#253244" stroke-width="5"></polygon>
+          <rect x="245" y="115" width="52" height="110" transform="rotate(-55 271 170)" fill="#fff" stroke="#253244" stroke-width="4"></rect>
+          <line x1="80" y1="245" x2="430" y2="245" stroke="#253244" stroke-width="3"></line>
+          <line x1="255" y1="165" x2="345" y2="225" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <line x1="255" y1="165" x2="185" y2="245" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></line>
+          <text x="370" y="238">D</text><text x="286" y="126">AB</text><text x="352" y="218" fill="#b91c1c">aAB</text>
+        `, "三棱柱体与斜杆动力学示意图"),
+        "17": frame(`
+          <line x1="120" y1="230" x2="400" y2="230" stroke="#253244" stroke-width="4"></line>
+          <line x1="165" y1="230" x2="260" y2="105" stroke="#253244" stroke-width="5"></line>
+          <line x1="355" y1="230" x2="260" y2="105" stroke="#253244" stroke-width="5"></line>
+          <line x1="165" y1="105" x2="260" y2="230" stroke="#253244" stroke-width="5"></line>
+          <line x1="355" y1="105" x2="260" y2="230" stroke="#253244" stroke-width="5"></line>
+          <line x1="260" y1="60" x2="260" y2="105" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <line x1="140" y1="230" x2="205" y2="230" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></line>
+          <text x="270" y="76" fill="#b91c1c">P</text><text x="206" y="222" fill="#2457c5">F</text>
+        `, "剪式千斤顶虚功示意图"),
+        "18": frame(`
+          <rect x="165" y="45" width="190" height="220" fill="#fff" stroke="#253244" stroke-width="5"></rect>
+          <line x1="260" y1="70" x2="260" y2="170" stroke="#253244" stroke-width="3"></line>
+          <circle cx="260" cy="198" r="28" fill="#edf2f7" stroke="#253244" stroke-width="4"></circle>
+          <line x1="385" y1="230" x2="385" y2="140" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="394" y="155" fill="#b91c1c">a</text>
+          <line x1="260" y1="198" x2="260" y2="255" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></line>
+          <text x="270" y="248" fill="#2457c5">mg</text>
+        `, "电梯中摆球达朗贝尔示意图"),
+        "19": frame(`
+          <circle cx="150" cy="155" r="38" fill="#edf2f7" stroke="#253244" stroke-width="4"></circle>
+          <circle cx="355" cy="155" r="50" fill="#fff" stroke="#253244" stroke-width="4"></circle>
+          <line x1="45" y1="155" x2="110" y2="155" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="140" y="162">m1</text><text x="345" y="162">m2</text><text x="62" y="143" fill="#b91c1c">v</text>
+          <line x1="85" y1="220" x2="420" y2="220" stroke="#253244" stroke-width="3"></line>
+        `, "两小球一维碰撞示意图"),
+        "20": frame(`
+          <circle cx="260" cy="155" r="86" fill="#fff" stroke="#253244" stroke-width="5"></circle>
+          <circle cx="260" cy="155" r="7" fill="#253244"></circle>
+          <line x1="260" y1="69" x2="370" y2="69" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="376" y="74" fill="#b91c1c">J</text>
+          <path d="M285 82 A80 80 0 0 1 340 130" fill="none" stroke="#2457c5" stroke-width="4" marker-end="url(#blueArrow)"></path>
+          <text x="343" y="132" fill="#2457c5">ω</text>
+        `, "圆盘受切向冲量示意图"),
+        "21": frame(`
+          <rect x="120" y="55" width="40" height="210" fill="#253244"></rect>
+          <rect x="360" y="55" width="40" height="210" fill="#253244"></rect>
+          <circle cx="260" cy="160" r="72" fill="#fff" stroke="#253244" stroke-width="5"></circle>
+          <line x1="260" y1="85" x2="260" y2="35" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <text x="272" y="48" fill="#b91c1c">P</text>
+          <line x1="188" y1="160" x2="135" y2="160" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></line>
+          <line x1="332" y1="160" x2="385" y2="160" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></line>
+        `, "粗糙圆柱夹持自锁示意图"),
+        "22": frame(`
+          <line x1="260" y1="155" x2="430" y2="155" stroke="#253244" stroke-width="2" marker-end="url(#blueArrow)"></line>
+          <line x1="260" y1="155" x2="355" y2="70" stroke="#253244" stroke-width="4"></line>
+          <circle cx="355" cy="70" r="12" fill="#f3c85b" stroke="#253244" stroke-width="3"></circle>
+          <path d="M310 155 A50 50 0 0 1 342 84" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#arrow)"></path>
+          <text x="375" y="78">P</text><text x="312" y="122" fill="#b91c1c">θ</text><text x="306" y="96">r=bt</text>
+        `, "质点极坐标运动示意图"),
+        "23": frame(`
+          <line x1="70" y1="210" x2="450" y2="210" stroke="#253244" stroke-width="3"></line>
+          <rect x="205" y="155" width="90" height="55" fill="#edf2f7" stroke="#253244" stroke-width="4"></rect>
+          <line x1="160" y1="182" x2="205" y2="182" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <line x1="340" y1="182" x2="295" y2="182" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></line>
+          <text x="140" y="174" fill="#b91c1c">v</text><text x="345" y="174" fill="#2457c5">cv</text>
+          <text x="236" y="190">m</text>
+        `, "阻尼直线运动示意图"),
+        "24": frame(`
+          <rect x="95" y="155" width="80" height="50" fill="#edf2f7" stroke="#253244" stroke-width="4"></rect>
+          <path d="M30 180 h15 l10 -20 l16 40 l16 -40 l16 40 l16 -40 l10 20 h65" fill="none" stroke="#253244" stroke-width="4"></path>
+          <circle cx="310" cy="180" r="54" fill="#fff" stroke="#253244" stroke-width="5"></circle>
+          <line x1="175" y1="180" x2="256" y2="180" stroke="#253244" stroke-width="4"></line>
+          <line x1="364" y1="180" x2="450" y2="180" stroke="#253244" stroke-width="3"></line>
+          <text x="78" y="143">k</text><text x="122" y="188">m</text><text x="302" y="184">I,R</text>
+        `, "弹簧-滑块-圆盘系统示意图"),
+        "25": frame(`
+          <line x1="80" y1="228" x2="450" y2="228" stroke="#253244" stroke-width="3"></line>
+          <circle cx="325" cy="178" r="50" fill="#fff" stroke="#253244" stroke-width="5"></circle>
+          <circle cx="325" cy="178" r="6" fill="#253244"></circle>
+          <circle cx="150" cy="178" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="150" y1="178" x2="205" y2="120" stroke="#253244" stroke-width="5"></line>
+          <line x1="205" y1="120" x2="325" y2="178" stroke="#253244" stroke-width="5"></line>
+          <line x1="325" y1="178" x2="325" y2="228" stroke="#253244" stroke-width="3" stroke-dasharray="6 6"></line>
+          <path d="M175 172 A45 45 0 0 1 194 132" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#arrow)"></path>
+          <path d="M340 132 A48 48 0 0 1 370 172" fill="none" stroke="#2457c5" stroke-width="4" marker-end="url(#blueArrow)"></path>
+          <text x="138" y="198">O</text><text x="202" y="112">A</text><text x="334" y="180">B</text>
+          <text x="185" y="160" fill="#b91c1c">ω</text><text x="373" y="165" fill="#2457c5">ω轮</text>
+        `, "圆轮纯滚动与杆 AB 示意图")
+        ,
+        "26": frame(`
+          <line x1="55" y1="230" x2="465" y2="230" stroke="#253244" stroke-width="3"></line>
+          <rect x="92" y="185" width="58" height="45" fill="#edf2f7" stroke="#253244" stroke-width="4"></rect>
+          <rect x="250" y="185" width="58" height="45" fill="#fff" stroke="#253244" stroke-width="4"></rect>
+          <line x1="279" y1="185" x2="279" y2="78" stroke="#253244" stroke-width="5"></line>
+          <circle cx="279" cy="185" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="155" y1="208" x2="230" y2="208" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <path d="M279 185 L340 95" stroke="#2457c5" stroke-width="3" stroke-dasharray="7 7"></path>
+          <path d="M298 158 A42 42 0 0 1 333 115" fill="none" stroke="#2457c5" stroke-width="4" marker-end="url(#blueArrow)"></path>
+          <text x="106" y="214">A</text><text x="272" y="214">B</text><text x="285" y="116">mC,l</text><text x="178" y="198" fill="#b91c1c">v0</text><text x="340" y="118" fill="#2457c5">θ</text>
+        `, "A、B 粘连与细杆摆起示意图"),
+        "27": frame(`
+          <line x1="80" y1="238" x2="440" y2="238" stroke="#253244" stroke-width="3"></line>
+          <circle cx="260" cy="190" r="58" fill="#fff" stroke="#253244" stroke-width="5"></circle>
+          <circle cx="260" cy="190" r="7" fill="#253244"></circle>
+          <circle cx="260" cy="70" r="24" fill="#edf2f7" stroke="#253244" stroke-width="4"></circle>
+          <line x1="260" y1="96" x2="260" y2="135" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <line x1="326" y1="190" x2="326" y2="232" stroke="#2457c5" stroke-width="5" marker-end="url(#blueArrow)"></line>
+          <text x="236" y="76">m</text><text x="252" y="195">M</text><text x="272" y="125" fill="#b91c1c">v</text><text x="338" y="226" fill="#2457c5">I</text>
+        `, "小球落入圆盘中心示意图"),
+        "28": frame(`
+          <line x1="75" y1="240" x2="455" y2="240" stroke="#253244" stroke-width="3"></line>
+          <circle cx="260" cy="230" r="9" fill="#fff" stroke="#253244" stroke-width="4"></circle>
+          <line x1="260" y1="230" x2="260" y2="70" stroke="#253244" stroke-width="6"></line>
+          <circle cx="145" cy="150" r="24" fill="#edf2f7" stroke="#253244" stroke-width="4"></circle>
+          <line x1="175" y1="150" x2="232" y2="150" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <path d="M278 205 A68 68 0 0 1 322 154" fill="none" stroke="#2457c5" stroke-width="4" marker-end="url(#blueArrow)"></path>
+          <text x="252" y="258">A</text><text x="266" y="77">B</text><text x="128" y="156">m2</text><text x="190" y="140" fill="#b91c1c">v0</text><text x="323" y="154" fill="#2457c5">ω</text>
+        `, "小球击中铰支均质杆示意图"),
+        "29": frame(`
+          <line x1="62" y1="230" x2="465" y2="230" stroke="#253244" stroke-width="3"></line>
+          <rect x="92" y="184" width="58" height="46" fill="#edf2f7" stroke="#253244" stroke-width="4"></rect>
+          <rect x="270" y="184" width="76" height="46" fill="#fff" stroke="#253244" stroke-width="4"></rect>
+          <circle cx="308" cy="184" r="7" fill="#fff" stroke="#253244" stroke-width="3"></circle>
+          <line x1="308" y1="184" x2="308" y2="92" stroke="#253244" stroke-width="5"></line>
+          <circle cx="308" cy="92" r="19" fill="#edf2f7" stroke="#253244" stroke-width="4"></circle>
+          <line x1="154" y1="207" x2="242" y2="207" stroke="#b91c1c" stroke-width="5" marker-end="url(#arrow)"></line>
+          <path d="M308 184 L382 112" stroke="#2457c5" stroke-width="3" stroke-dasharray="7 7"></path>
+          <path d="M329 161 A58 58 0 0 1 374 119" fill="none" stroke="#2457c5" stroke-width="4" marker-end="url(#blueArrow)"></path>
+          <text x="107" y="213">m1</text><text x="294" y="213">m2</text><text x="315" y="99">m3</text><text x="180" y="196" fill="#b91c1c">v0</text><text x="377" y="121" fill="#2457c5">θ</text>
+        `, "物块与带摆杆物体弹性碰撞示意图")
+      };
+      return diagrams[id] || frame(`<text x="120" y="150" font-size="24">示意图待补充</text>`, "示意图待补充");
+    }
+
+    const solutionSteps = {
+      "01": [
+        "取空间中力 F 作用点的位置矢量 r，把几何尺寸 a、b、c 统一换算为米，并按图中 β=30° 确定 F 在 x、y、z 三个方向上的分量。",
+        "力对 z 轴之矩只需要力矩矢量 r×F 在 z 方向的投影，所以可直接用 M_z=xF_y-yF_x，F_z 不参与对 z 轴的矩。",
+        "代入图中坐标关系后，得到 M_z(F)=3√3/1000 N·m。正负号由所取 z 轴正向和右手螺旋规则判断。",
+        "校核时看量纲：N 乘 m 得 N·m；若直接用 cm 计算，最后必须乘 10^-2 换算。"
+      ],
+      "02": [
+        "先把所有力投影到 x、y 轴，求主矢 F_R。题中水平分量相互抵消，竖直分量合成为 120N，因此合力方向竖直向上。",
+        "再选一个方便的点取矩，把各力对该点的矩和外加力偶 M 一起相加。力偶与取矩点无关，但正负号必须和约定方向一致。",
+        "用等效条件 M_O=F_R·d 求合力作用线到取矩点的距离，得到 d=190/3 cm。",
+        "最后检查：主矢负责大小和方向，主矩负责作用线位置，二者同时相等才是完全等效。"
+      ],
+      "03": [
+        "先求三力的合力分量：把斜向或水平、竖直力分解后相加，得到 F_Rx=30N、F_Ry=-40N。",
+        "由勾股关系得 F_R=√(30²+40²)=50N，方向角满足 tanα=F_Ry/F_Rx=-4/3，说明合力指向第四象限。",
+        "对选定点 O 求主矩，所有力的力矩加上自由力偶 M，得到 M_O=300N·m。",
+        "若需要画等效力，可令合力作用线到 O 的垂距 d=M_O/F_R，画在能产生同号力矩的一侧。"
+      ],
+      "04": [
+        "先识别约束：A、D 给出竖向或铰支反力，B 若由斜杆支承，则反力沿杆方向，需要分解成水平、竖直分量。",
+        "把均布载荷 q 等效为集中力 qL，作用点在载荷区段中点；集中力和力偶保持原方向。",
+        "对梁整体列 ΣF_x=0、ΣF_y=0、ΣM=0。通常先对含未知较少的点取矩，快速求出一个支座反力。",
+        "将 B 处沿杆反力还原为大小 F_B，代入三式可得 F_B=20√3/3 kN、F_Ay=10√3/3 kN、F_D=5kN。"
+      ],
+      "05": [
+        "先画矩形板整体受力图：E 为固定端，含水平、竖直反力和固定端力矩；A、D 为光滑铰链或二力约束，按图中约束方向设未知量。",
+        "把均布载荷等效为集中力 qL，并将外力偶 M 保留为自由力偶。由于答案中水平分量为零，水平平衡可先作为校核。",
+        "对 D 点取矩可避开 D 点约束，先求 F_Ay=52.5kN；再对 A 点取矩，求 F_Ey=37.5kN。",
+        "最后代入 ΣF_x=0、ΣF_y=0，得到 F_Ex=0、F_Ax=F_AD=0，说明该工况下水平约束不承担载荷。"
+      ],
+      "06": [
+        "C 点是内部铰，不能直接把整个结构当成一个普通刚架求全部未知。应在 C 处切开，分成左右两个刚体。",
+        "对每个刚体分别画受力图，C 点内力在两部分上大小相等、方向相反。外力、均布载荷和力偶按各自所在构件列入。",
+        "分别列 ΣF_x=0、ΣF_y=0、ΣM_C=0。对 C 取矩可以消去 C 点内力，使 A、B 反力更容易求出。",
+        "联立两部分平衡方程后，得到 F_Ay=50kN、F_By=90kN、F_Ax=30kN、F_Bx=30kN。"
+      ],
+      "07": [
+        "先利用理想绳和定滑轮性质，绳上张力处处相等，所以 T=P=100N。滑轮受到两段绳张力，其合力再传给支架。",
+        "把滑轮 D、直杆 AD、直角曲杆 BE 分别隔离。A、B、C 处均按铰接设两个正交分量，未知正方向可先任意假设。",
+        "对直杆和曲杆分别列 ΣF_x=0、ΣF_y=0、ΣM=0。由于 AC=CD=AB=1m、R=0.3m，取矩时要把滑轮半径引起的力臂计入。",
+        "解得 A 点反力 N_1x=-230N、N_1y=-100N，B 点反力 N_2x=230N、N_2y=283N。负号表示实际方向与假设方向相反。"
+      ],
+      "08": [
+        "先把杆 CB 单独取出，B、C 两处为粗糙接触，需要同时设法向反力 N 和切向摩擦力 F_s，摩擦力方向按阻碍相对滑动趋势判断。",
+        "临界平衡时摩擦力达到最大值 F_s=f_sN；若只是静止平衡，则需要满足 F_s≤f_sN。题中 f_s=0.25。",
+        "对杆 CB 列 ΣF_x=0、ΣF_y=0 和对合适点的力矩方程，可把 P、F 与 B、C 接触力联系起来；再对半圆形悬臂梁列 A、B、C 处约束关系。",
+        "由临界摩擦判据可得到 100≤0.6(F-90)，所以 F≥800/3N；求最小力时取 F_min=800/3N。"
+      ],
+      "09": [
+        "曲柄 OA 的端点 A 速度大小为 v_A=ω0r，方向垂直 OA。杆 O1B 的端点 B 速度大小为 v_B=ω_Br，方向垂直 O1B。",
+        "由于 AB 是刚杆，A、B 两点在 AB 方向上的速度投影必须相等，这就是速度投影定理。",
+        "图示瞬时 AB⊥O1B，结合几何中 45° 投影关系，有 v_B=v_Acos45°。",
+        "代入 v_A=ω0r、v_B=ω_Br，得到 ω_B=(√2/2)ω0。"
+      ],
+      "10": [
+        "由 OA 杆转动先求 A 点速度，v_A=ω·OA=6×0.1=0.6m/s，方向垂直 OA。",
+        "三角形板 ABC 作平面运动，可用瞬时速度中心或速度投影定理。根据图示位置，C 点速度与 A 点速度相同，得 v_C=0.6m/s。",
+        "再由刚体速度关系求 B 点速度。结合几何尺寸 AC=10cm、BC=45cm，得到 v_B=1.8m/s。",
+        "BD 杆绕 D 点转动，B 点速度垂直 BD，所以 ω_BD=v_B/BD=1.8/0.4=4.5rad/s。"
+      ],
+      "11": [
+        "先由 OA 杆求 A 点速度，v_A=ω·OA。题中 OA=20cm、ω=3rad/s，并按图示角度投影得到 v_A=60√3 cm/s。",
+        "对 AB 杆使用 v_B=v_A+ω_AB×r_BA，把 B 点速度方向与相邻杆件约束方向联立。",
+        "BC、BD、DE 均为刚杆，连接点速度在各杆方向上的投影要相容，因此可逐杆传递速度关系。",
+        "解速度多边形或联立投影方程，可得 ω_AB=ω_BC=ω_BD=2√3 rad/s，ω_DE≈√3/2 rad/s。"
+      ],
+      "12": [
+        "B 端沿水平面运动，已知 v_B=10cm/s=0.1m/s；A 点受 OA 杆约束，其速度方向垂直 OA。",
+        "对 AB 杆写速度合成式 v_B=v_A+ω_AB×r_BA，并按 φ=30° 将相对速度分解到水平、竖直方向。",
+        "由速度方程解出 ω_AB=1/(20√3) rad/s。若图中使用 cm 单位，最后要统一到 m、s。",
+        "加速度分析时写 a_B=a_A+α_AB×r_BA-ω_AB²r_BA，再沿水平和竖直方向投影，结合 B 点约束求得 α_AB=√3/18 rad/s²。"
+      ],
+      "13": [
+        "AB 绕 A 转动，所以 B 点速度大小 v_B=ωL，方向垂直 AB。",
+        "圆轮与水平杆 CD 的接触约束使相关点速度沿允许方向相容。需要把 B 点速度投影到 CD 杆运动方向。",
+        "图示位置中有效速度分量为 v_E=v_Bcosφ。E 点属于 CD 杆，且 CE=L，所以 v_E=ω_CD·CE。",
+        "代入 CE=L 得 ω_CD=ωcosφ。这个结果也可用瞬心法得到。"
+      ],
+      "14": [
+        "圆环与套筒接触，先从速度约束入手：接触点法向速度相等，圆环半径为 R，因此角速度可写为 ω=v/R。",
+        "加速度不能只看切向，还要包含圆周运动的法向加速度。对接触点列法向、切向加速度关系。",
+        "图示位置 OD 铅垂、OA 水平，使若干投影项简化。由约束方程可得接触点加速度 a_C=2v²/R。",
+        "继续由切向加速度关系解圆环角加速度，得到 α=4v³/R²。"
+      ],
+      "15": [
+        "分别对重物 A、B 写牛顿第二定律。A 向下加速度为 a_A，所以 T1=P1(1-a_A/g)。",
+        "由于滑轮两侧半径 r1、r2 不同，B 的加速度由绳长约束和角加速度关系确定，a_B=-(r2/r1)a_A，符号由运动方向决定。",
+        "对滑轮绕 O 写转动方程 ΣM_O=I_Oα，两侧张力矩方向相反，且 a_A=r1α。",
+        "轴承 O 反力由滑轮整体平衡求得，竖直方向要平衡 T1、T2 和自重 W，因此 F_O=T1+T2+W。"
+      ],
+      "16": [
+        "系统无摩擦，可选三棱柱 D 和杆 AB 为研究对象。接触力 N 垂直斜面，是两物体之间的内联系力。",
+        "对 D 在水平方向列方程 m1a_D=Nsinα。对杆沿斜面方向列方程，重力分量为 m2gsinα。",
+        "两物体加速度并不独立，几何约束给出沿斜面相对加速度与 D 的水平加速度之间的关系。",
+        "联立动力学方程和约束方程，得 a_D=m2gsinαcosα/(m1+m2sin²α)，a_AB=m1gsinα/(m1+m2sin²α)。"
+      ],
+      "17": [
+        "剪式千斤顶适合用虚功法，因为理想铰和理想约束反力不做功，只需考虑水平拉力 F 与竖向载荷 P。",
+        "设机构发生一个微小虚位移，水平丝杆长度变化为 δx，顶部高度变化为 δy，两者由几何关系 y=2lsinθ、x=2lcosθ 求微分得到。",
+        "平衡条件为外力虚功代数和为零：Fδx-Pδy=0。",
+        "代入 δx、δy 的关系并化简，得到 F=P tanθ/2。"
+      ],
+      "18": [
+        "用达朗贝尔原理时，把加速度运动问题转化为等效静力平衡问题。电梯向上加速 a，摆球相对电梯静止。",
+        "在电梯参考系中给摆球加一个惯性力 F_I=ma，方向向下，与重力同向。",
+        "摆球所受等效重力为 m(g+a)，绳张力与它平衡。",
+        "因此 T=m(g+a)，等效重力加速度 g_e=g+a。若电梯向下加速，惯性力方向相反，结果改为 g_e=g-a。"
+      ],
+      "19": [
+        "碰撞时间很短，外力冲量可忽略，所以系统沿碰撞方向动量守恒。",
+        "列动量方程 m1v=m1v1'+m2v2'。",
+        "恢复系数定义为分离相对速度与接近相对速度之比，e=(v2'-v1')/v。",
+        "联立两式解得 v1'=(m1-em2)v/(m1+m2)，v2'=(1+e)m1v/(m1+m2)。e=1 为完全弹性，e=0 为完全非弹性接近。"
+      ],
+      "20": [
+        "圆盘初始静止，边缘受切向冲量 J。冲量对圆心的冲量矩为 JR。",
+        "冲量矩定理：外冲量矩等于刚体对该点动量矩的增量。",
+        "圆盘绕固定中心转动，冲后动量矩为 Iω，因此 JR=Iω。",
+        "解得 ω=JR/I。方向由切向冲量相对圆心的转向决定。"
+      ],
+      "21": [
+        "粗糙接触处的全反力由法向反力 N 和摩擦力 F 合成。能否自锁取决于全反力是否落在摩擦锥内。",
+        "摩擦角 φ_f 满足 tanφ_f=μ。若接触力方向与法线夹角不超过 φ_f，则静摩擦足以维持平衡。",
+        "对圆柱列力平衡，判断每个接触点所需摩擦力是否满足 |F|≤μN。",
+        "若所有接触处都满足该不等式，则竖向载荷 P 下可自锁；临界状态为 |F|=μN。"
+      ],
+      "22": [
+        "极坐标运动直接套用公式，但要先求导：r=bt，所以 ṙ=b、r̈=0；θ=kt²，所以 θ̇=2kt、θ̈=2k。",
+        "速度分量为 v_r=ṙ=b，v_θ=rθ̇=(bt)(2kt)=2bk t²。",
+        "加速度径向分量 a_r=r̈-rθ̇²=0-(bt)(2kt)²=-4bk²t³。",
+        "横向分量 a_θ=rθ̈+2ṙθ̇=(bt)(2k)+2b(2kt)=6bkt。"
+      ],
+      "23": [
+        "阻力与速度成正比且方向相反，所以动力学方程为 m dv/dt=-cv。",
+        "分离变量：dv/v=-(c/m)dt。",
+        "两边积分并代入初始条件 v(0)=v0，得到 ln(v/v0)=-(c/m)t。",
+        "指数化后得 v(t)=v0e^(-ct/m)。速度随时间指数衰减，时间常数为 m/c。"
+      ],
+      "24": [
+        "无滑动意味着圆盘角速度与滑块速度满足 ω=v/R。",
+        "系统动能等于滑块平动动能加圆盘转动动能：T=1/2mv²+1/2I(v/R)²。",
+        "把动能写成 T=1/2m_eqv²，可得等效质量 m_eq=m+I/R²。",
+        "弹簧势能为 V=1/2kx²，因此系统固有圆频率 ω_n=√(k/m_eq)=√[k/(m+I/R²)]。"
+      ],
+      "25": [
+        "先由 OA 杆转动求 A 点速度：OA=r=0.2m，ω=3rad/s，所以 v_A=ωr=0.6m/s，方向垂直 OA。",
+        "对 AB 杆作平面运动速度分析，写 v_B=v_A+ω_AB×r_BA，并按 φ=30° 将速度在约束方向上投影。",
+        "由几何关系可得 v_B=√3ω_ABr，联立 A 点速度关系后解出 ω_AB=(3-√3)/2 rad/s。",
+        "圆轮纯滚动时，圆心速度与圆轮角速度满足 v_B=Rω_轮。代入上一步求出的 B 点速度，得到 ω_轮=3(√3-1)/2 rad/s。"
+      ],
+      "26": [
+        "碰撞瞬间只考虑 A、B 两物块，细杆尚未来得及摆动，所以杆初角速度 ω_0=0。",
+        "A、B 完全非弹性碰撞，沿水平动量守恒：m_Av_0=(m_A+m_B)v_1，代入 3kg、2kg、5m/s 得 v_1=3m/s。",
+        "碰撞后全过程水平外力为零，因此总系统水平质心速度恒定，v_C=m_Av_0/(m_A+m_B+m_C)=15/6=2.5m/s。",
+        "细杆摆到最高时相对运动动能转化为重力势能，列能量式可得 1-cosθ≈0.255，因此 θ≈40°。"
+      ],
+      "27": [
+        "小球自由下落，碰前速度由能量或匀加速公式得到：v=√(2gh)=√(2×10×1.25)=5m/s。",
+        "碰撞后小球粘在圆盘圆心，竖直方向用动量守恒：mv=(M+m)v_C，得 v_C=1m/s 向下。",
+        "圆盘原来竖直速度为 0，碰后随系统以 v_C 向下运动，所以圆盘获得的冲量 I=Mv_C=4N·s。",
+        "因为撞击点在圆盘圆心，冲量对圆心矩为 0，圆盘不产生碰撞角速度。"
+      ],
+      "28": [
+        "碰撞时间很短，铰 A 的冲量对 A 点力矩为 0，因此可对 A 点用动量矩守恒求碰后角速度。",
+        "小球碰前对 A 点动量矩为 m_2v_0(l/2)；碰后杆和嵌入小球绕 A 转动，转动惯量 I_A=(1/3)m_1l²+m_2(l/2)²。",
+        "代入 m_1=2kg、m_2=1kg、l=2m、v_0=8m/s，得 I_A=11/3kg·m²，ω=24/11rad/s。",
+        "碰后若动能全部转为系统质心升高的势能，有 Δh_G=I_Aω²/[2(m_1+m_2)g]≈0.30m；水平冲量由 J_A=(m_1+m_2)v_G-m_2v_0 求得，方向与小球入射方向相反。"
+      ],
+      "29": [
+        "碰撞瞬间先只分析 m_1 与 m_2 的一维弹性碰撞，摆杆尚未明显摆动。",
+        "列动量守恒 m_1v_0=m_1v_1+m_2v_2，以及恢复系数方程 e=(v_2-v_1)/v_0=1。",
+        "联立并代入 m_1=2kg、m_2=4kg、v_0=9m/s，得 v_1=-3m/s、v_2=6m/s。",
+        "全系统水平外力为零，水平质心速度恒为 18/7m/s。对 m_2-m_3 子系统再用动量与能量判断摆杆，剩余相对能量足以超过 2m_3gl，因此摆杆可越过最高点。"
+      ]
+    };
+
+    const id = (new URLSearchParams(location.search).get("id") || "01").padStart(2, "0");
+    const item = exercises.find((entry) => entry.id === id) || exercises[0];
+    const index = exercises.findIndex((entry) => entry.id === item.id);
+    document.title = `${item.id}. ${item.title}`;
+
+    const tagHtml = item.tags.map(([text, cls]) => `<span class="tag ${cls}">${text}</span>`).join("");
+    const formulaHtml = item.formulas.map((formula) => `<div class="formula">${formula}</div>`).join("");
+    const noteHtml = item.notes.map((note) => `<li>${note}</li>`).join("");
+    const solutionHtml = (solutionSteps[item.id] || ["按受力图、运动约束或能量关系建立方程，再由题给条件联立求解。"])
+      .map((step) => `<li>${step}</li>`)
+      .join("");
+    const prev = exercises[index - 1];
+    const next = exercises[index + 1];
+
+    document.getElementById("app").innerHTML = `
+      <section class="hero">
+        ${tagHtml}
+        <h1>${item.id}. ${item.title}</h1>
+        <p>${item.source}</p>
+      </section>
+      <div class="layout">
+        <article class="card">
+          <h2>题目</h2>
+          <p>${item.problem}</p>
+          ${diagramSvg(item.id)}
+          <h2>答案</h2>
+          <div class="answer">${item.answer}</div>
+          <section class="solution">
+            <h2>解析</h2>
+            <ol>${solutionHtml}</ol>
+          </section>
+        </article>
+        <aside class="card">
+          <h2>公式与提示</h2>
+          ${formulaHtml}
+          <div class="check">
+            <strong>校核说明</strong>
+            <ul>${noteHtml}</ul>
+          </div>
+        </aside>
+      </div>
+      <div class="next">
+        ${prev ? `<a href="exercise-detail.html?id=${prev.id}">上一题</a>` : `<a href="exercises.html">返回题库</a>`}
+        <a href="exercises.html">题库总览</a>
+        ${next ? `<a href="exercise-detail.html?id=${next.id}">下一题</a>` : `<a href="exercises.html">返回题库</a>`}
+      </div>
+    `;
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例题 3：空间力系平衡</title>
+  <link rel="stylesheet" href="problem-style.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="../theory-mechanics.html#practice">大学理论力学</a><a class="back" href="../theory-mechanics.html#practice">返回例题库</a></nav></header>
+  <main>
+    <section class="hero">
+      <span class="tag">空间力系 · 矢量矩</span>
+      <h1>空间杆件受力与轴矩平衡</h1>
+      <p>刚杆 OA 在 O 点由球铰支承，端点 A 受外力 F，并由一根方向单位矢量为 e 的绳索拉住。已知 A 点位置矢量 r。求球铰反力和绳拉力 T 的建模方程。</p>
+    </section>
+    <div class="grid">
+      <article class="card">
+        <h2>解析步骤</h2>
+        <ol>
+          <li>球铰反力写成 R = R<sub>x</sub>i + R<sub>y</sub>j + R<sub>z</sub>k。</li>
+          <li>绳拉力写成 T e，作用于 A 点。</li>
+          <li>对 O 点取矩可以消去球铰反力，先求 T。</li>
+        </ol>
+        <div class="formula">&Sigma;F: R + F + T e = 0</div>
+        <div class="formula">&Sigma;M<sub>O</sub>: r &times; F + r &times; (T e) = 0</div>
+        <p>若某个方向上存在短杆或滑槽约束，应把该约束力也写成“大小 &times; 单位方向”的形式加入方程。</p>
+      </article>
+      <aside class="card result">
+        <h2>结果形式</h2>
+        <p>先由力矩方程求 T：</p>
+        <div class="formula">r &times; (T e) = -r &times; F</div>
+        <p>再代入力平衡求球铰反力：</p>
+        <div class="formula">R = -F - T e</div>
+        <h3>检查点</h3>
+        <ul>
+          <li>空间平衡一般需要 6 个独立标量方程。</li>
+          <li>如果 r 与 e 共线，绳力对 O 点无矩，不能用它平衡外力矩。</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="next"><a href="problem-02.html">上一题</a><a href="problem-04.html">下一题</a></div>
+  </main>
+</body>
+</html>

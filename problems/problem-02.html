@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例题 2：组合梁与斜拉杆</title>
+  <link rel="stylesheet" href="problem-style.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="../theory-mechanics.html#practice">大学理论力学</a><a class="back" href="../theory-mechanics.html#practice">返回例题库</a></nav></header>
+  <main>
+    <section class="hero">
+      <span class="tag">静力学 · 刚体平衡</span>
+      <h1>组合梁与斜拉杆支座反力</h1>
+      <p>水平梁 AB 长 L，A 为铰支座，B 点连接一根与梁成角 &phi; 的二力杆。梁上作用均布载荷 q，且在距 A 为 a 处有集中力 P。求 A 点反力和二力杆轴力。</p>
+    </section>
+    <div class="grid">
+      <article class="card">
+        <h2>解析步骤</h2>
+        <ol>
+          <li>把均布载荷 q 等效为集中力 qL，作用点在梁中点。</li>
+          <li>二力杆只沿杆轴受力。设杆对梁在 B 点作用力为 S，分量为 S cos&phi; 和 S sin&phi;。</li>
+          <li>对 A 点取矩，A 点反力矩臂为零，可优先求 S。</li>
+        </ol>
+        <div class="formula">S sin&phi; &middot; L - qL &middot; L/2 - Pa = 0</div>
+        <p>再列投影平衡：</p>
+        <div class="formula">&Sigma;F<sub>x</sub>: A<sub>x</sub> + S cos&phi; = 0</div>
+        <div class="formula">&Sigma;F<sub>y</sub>: A<sub>y</sub> + S sin&phi; - qL - P = 0</div>
+      </article>
+      <aside class="card result">
+        <h2>结果</h2>
+        <div class="formula">S = (qL²/2 + Pa)/(L sin&phi;)</div>
+        <div class="formula">A<sub>x</sub> = -S cos&phi;</div>
+        <div class="formula">A<sub>y</sub> = qL + P - S sin&phi;</div>
+        <h3>检查点</h3>
+        <ul>
+          <li>若 &phi; 很小，杆的竖向承载能力弱，S 会显著增大。</li>
+          <li>取矩点选 A 可以避开 A 点两个未知反力。</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="next"><a href="problem-01.html">上一题</a><a href="problem-03.html">下一题</a></div>
+  </main>
+</body>
+</html>

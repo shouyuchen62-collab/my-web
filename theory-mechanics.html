@@ -518,22 +518,84 @@
       font-weight: 700;
     }
 
-    .formula-grid {
+    .formula-index {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
-    .formula-item {
-      padding: 16px;
+    .formula-group {
+      overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: #fff;
+      box-shadow: 0 8px 24px rgba(26, 39, 60, 0.05);
     }
 
-    .formula-item b {
+    .formula-group summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+      padding: 0 16px;
+      cursor: pointer;
+      font-weight: 900;
+      list-style: none;
+    }
+
+    .formula-group summary::-webkit-details-marker { display: none; }
+
+    .formula-group summary::after {
+      content: "+";
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #edf2f7;
+      color: #334155;
+      font-size: 18px;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+
+    .formula-group[open] summary::after { content: "−"; }
+
+    .formula-group .count {
+      margin-left: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .formula-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+
+    .formula-row {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e7edf5;
+    }
+
+    .formula-row b {
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
+      font-size: 14px;
+      color: #253244;
+    }
+
+    .formula-row .formula {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      font-size: 16px;
     }
 
     .footer {
@@ -552,7 +614,7 @@
 
       .nav-links { justify-content: flex-start; }
 
-      .hero-inner, .wide, .grid, .grid.two, .grid.four, .outline, .formula-grid {
+      .hero-inner, .wide, .grid, .grid.two, .grid.four, .outline, .formula-list {
         grid-template-columns: 1fr;
       }
 
@@ -899,69 +961,98 @@
       <section id="formulas">
         <div class="section-head">
           <h2>常用公式索引</h2>
-          <p>把高频公式集中放在一起，便于解题时快速定位。</p>
+          <p>按题型折叠收纳，先看分类，需要时展开查公式。</p>
         </div>
-        <div class="formula-grid">
-          <div class="formula-item">
-            <b>平面力系平衡</b>
-            <div class="formula">&Sigma;F<sub>x</sub> = 0，&Sigma;F<sub>y</sub> = 0，&Sigma;M<sub>O</sub> = 0</div>
-          </div>
-          <div class="formula-item">
-            <b>空间一般力系平衡</b>
-            <div class="formula">&Sigma;F<sub>x</sub>=&Sigma;F<sub>y</sub>=&Sigma;F<sub>z</sub>=0，&Sigma;M<sub>x</sub>=&Sigma;M<sub>y</sub>=&Sigma;M<sub>z</sub>=0</div>
-          </div>
-          <div class="formula-item">
-            <b>力对点与轴的矩</b>
-            <div class="formula">M<sub>O</sub> = r &times; F，M<sub>z</sub> = k &middot; (r &times; F)</div>
-          </div>
-          <div class="formula-item">
-            <b>自然坐标加速度</b>
-            <div class="formula">a<sub>&tau;</sub> = dv/dt，a<sub>n</sub> = v²/&rho;</div>
-          </div>
-          <div class="formula-item">
-            <b>极坐标速度与加速度</b>
-            <div class="formula">v = r&#775;e<sub>r</sub> + r&theta;&#775;e<sub>&theta;</sub>，a = (r&#776;-r&theta;&#775;²)e<sub>r</sub> + (r&theta;&#776;+2r&#775;&theta;&#775;)e<sub>&theta;</sub></div>
-          </div>
-          <div class="formula-item">
-            <b>刚体定轴转动</b>
-            <div class="formula">&omega; = d&theta;/dt，&alpha; = d&omega;/dt，&Sigma;M = I&alpha;</div>
-          </div>
-          <div class="formula-item">
-            <b>刚体平面运动</b>
-            <div class="formula">v<sub>B</sub> = v<sub>A</sub> + &omega; &times; r<sub>BA</sub></div>
-          </div>
-          <div class="formula-item">
-            <b>刚体平面运动加速度</b>
-            <div class="formula">a<sub>B</sub> = a<sub>A</sub> + &alpha;&times;r<sub>BA</sub> + &omega;&times;(&omega;&times;r<sub>BA</sub>)</div>
-          </div>
-          <div class="formula-item">
-            <b>平行轴定理</b>
-            <div class="formula">I<sub>O</sub> = I<sub>C</sub> + md²</div>
-          </div>
-          <div class="formula-item">
-            <b>动量矩定理</b>
-            <div class="formula">&Sigma;M<sub>O</sub> = dH<sub>O</sub>/dt，H<sub>C</sub> = I<sub>C</sub>&omega;</div>
-          </div>
-          <div class="formula-item">
-            <b>动能定理</b>
-            <div class="formula">&Sigma;W = T<sub>2</sub> - T<sub>1</sub></div>
-          </div>
-          <div class="formula-item">
-            <b>机械能守恒</b>
-            <div class="formula">T<sub>1</sub> + V<sub>1</sub> = T<sub>2</sub> + V<sub>2</sub></div>
-          </div>
-          <div class="formula-item">
-            <b>恢复系数</b>
-            <div class="formula">e = (v<sub>2</sub>' - v<sub>1</sub>') / (v<sub>1</sub> - v<sub>2</sub>)</div>
-          </div>
-          <div class="formula-item">
-            <b>虚位移原理</b>
-            <div class="formula">&Sigma;F<sub>i</sub>&middot;&delta;r<sub>i</sub> + &Sigma;M<sub>j</sub>&delta;&theta;<sub>j</sub> = 0</div>
-          </div>
-          <div class="formula-item">
-            <b>拉格朗日方程</b>
-            <div class="formula">d/dt(&part;L/&part;q&#775;<sub>k</sub>) - &part;L/&part;q<sub>k</sub> = Q<sub>k</sub></div>
-          </div>
+        <div class="formula-index">
+          <details class="formula-group" open>
+            <summary>静力学与力矩<span class="count">3 条</span></summary>
+            <div class="formula-list">
+              <div class="formula-row">
+                <b>平面力系平衡</b>
+                <div class="formula">&Sigma;F<sub>x</sub> = 0，&Sigma;F<sub>y</sub> = 0，&Sigma;M<sub>O</sub> = 0</div>
+              </div>
+              <div class="formula-row">
+                <b>空间一般力系平衡</b>
+                <div class="formula">&Sigma;F<sub>x</sub>=&Sigma;F<sub>y</sub>=&Sigma;F<sub>z</sub>=0，&Sigma;M<sub>x</sub>=&Sigma;M<sub>y</sub>=&Sigma;M<sub>z</sub>=0</div>
+              </div>
+              <div class="formula-row">
+                <b>力对点与轴的矩</b>
+                <div class="formula">M<sub>O</sub> = r &times; F，M<sub>z</sub> = k &middot; (r &times; F)</div>
+              </div>
+            </div>
+          </details>
+
+          <details class="formula-group">
+            <summary>运动学<span class="count">4 条</span></summary>
+            <div class="formula-list">
+              <div class="formula-row">
+                <b>自然坐标加速度</b>
+                <div class="formula">a<sub>&tau;</sub> = dv/dt，a<sub>n</sub> = v²/&rho;</div>
+              </div>
+              <div class="formula-row">
+                <b>极坐标速度与加速度</b>
+                <div class="formula">v = r&#775;e<sub>r</sub> + r&theta;&#775;e<sub>&theta;</sub>，a = (r&#776;-r&theta;&#775;²)e<sub>r</sub> + (r&theta;&#776;+2r&#775;&theta;&#775;)e<sub>&theta;</sub></div>
+              </div>
+              <div class="formula-row">
+                <b>刚体平面运动速度</b>
+                <div class="formula">v<sub>B</sub> = v<sub>A</sub> + &omega; &times; r<sub>BA</sub></div>
+              </div>
+              <div class="formula-row">
+                <b>刚体平面运动加速度</b>
+                <div class="formula">a<sub>B</sub> = a<sub>A</sub> + &alpha;&times;r<sub>BA</sub> + &omega;&times;(&omega;&times;r<sub>BA</sub>)</div>
+              </div>
+            </div>
+          </details>
+
+          <details class="formula-group">
+            <summary>刚体动力学<span class="count">3 条</span></summary>
+            <div class="formula-list">
+              <div class="formula-row">
+                <b>刚体定轴转动</b>
+                <div class="formula">&omega; = d&theta;/dt，&alpha; = d&omega;/dt，&Sigma;M = I&alpha;</div>
+              </div>
+              <div class="formula-row">
+                <b>平行轴定理</b>
+                <div class="formula">I<sub>O</sub> = I<sub>C</sub> + md²</div>
+              </div>
+              <div class="formula-row">
+                <b>动量矩定理</b>
+                <div class="formula">&Sigma;M<sub>O</sub> = dH<sub>O</sub>/dt，H<sub>C</sub> = I<sub>C</sub>&omega;</div>
+              </div>
+            </div>
+          </details>
+
+          <details class="formula-group">
+            <summary>能量、碰撞与冲量<span class="count">3 条</span></summary>
+            <div class="formula-list">
+              <div class="formula-row">
+                <b>动能定理</b>
+                <div class="formula">&Sigma;W = T<sub>2</sub> - T<sub>1</sub></div>
+              </div>
+              <div class="formula-row">
+                <b>机械能守恒</b>
+                <div class="formula">T<sub>1</sub> + V<sub>1</sub> = T<sub>2</sub> + V<sub>2</sub></div>
+              </div>
+              <div class="formula-row">
+                <b>恢复系数</b>
+                <div class="formula">e = (v<sub>2</sub>' - v<sub>1</sub>') / (v<sub>1</sub> - v<sub>2</sub>)</div>
+              </div>
+            </div>
+          </details>
+
+          <details class="formula-group">
+            <summary>分析力学<span class="count">2 条</span></summary>
+            <div class="formula-list">
+              <div class="formula-row">
+                <b>虚位移原理</b>
+                <div class="formula">&Sigma;F<sub>i</sub>&middot;&delta;r<sub>i</sub> + &Sigma;M<sub>j</sub>&delta;&theta;<sub>j</sub> = 0</div>
+              </div>
+              <div class="formula-row">
+                <b>拉格朗日方程</b>
+                <div class="formula">d/dt(&part;L/&part;q&#775;<sub>k</sub>) - &part;L/&part;q<sub>k</sub> = Q<sub>k</sub></div>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 

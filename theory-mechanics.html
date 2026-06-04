@@ -532,10 +532,10 @@
     }
 
     .formula-group summary {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       min-height: 54px;
       padding: 0 16px;
       cursor: pointer;
@@ -562,10 +562,10 @@
     .formula-group[open] summary::after { content: "−"; }
 
     .formula-group .count {
-      margin-left: 8px;
       color: var(--muted);
       font-size: 13px;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .formula-list {
